@@ -526,8 +526,8 @@
         window.addEventListener('load', loadSettings);
 
         function openWindow(appId) {
-            const window = document.getElementById(appId);
-            window.style.display = 'flex';
+            const appWindow = document.getElementById(appId);
+            appWindow.style.display = 'flex';
             updateWindowStack(appId);
             addToTaskbar(appId);
         }
@@ -571,12 +571,12 @@
         }
 
         function toggleWindow(appId) {
-            const window = document.getElementById(appId);
-            if (window.style.display === 'none') {
-                window.style.display = 'flex';
+            const appWindow = document.getElementById(appId);
+            if (appWindow.style.display === 'none') {
+                appWindow.style.display = 'flex';
                 updateWindowStack(appId);
             } else {
-                window.style.display = 'none';
+                appWindow.style.display = 'none';
             }
         }
 
@@ -616,20 +616,20 @@
         updateClock();
 
         function updateWindowStack(windowId) {
-            const window = document.getElementById(windowId);
+            const appWindow = document.getElementById(windowId);
             highestZIndex += 1;
-            window.style.zIndex = highestZIndex;
+            appWindow.style.zIndex = highestZIndex;
         }
 
         document.addEventListener('mousedown', (e) => {
             if (e.target.closest('.window-header')) {
                 const window = e.target.closest('.window');
-                const rect = window.getBoundingClientRect();
+                const rect = appWindow.getBoundingClientRect();
                 initialX = e.pageX - rect.left;
                 initialY = e.pageY - rect.top;
                 activeWindow = window;
                 isDragging = true;
-                updateWindowStack(window.id);
+                updateWindowStack(appWindow.id);
             }
         });
 
@@ -668,7 +668,7 @@
             const outlineColor = localStorage.getItem('outlineColor');
             if (outlineColor) {
                 document.querySelectorAll('.window').forEach(window => {
-                    window.style.borderColor = outlineColor;
+                    appWindow.style.borderColor = outlineColor;
                 });
                 document.getElementById('outlineColor').value = outlineColor;
             }
@@ -693,7 +693,7 @@
 
         function changeOutlineColor(color) {
             document.querySelectorAll('.window').forEach(window => {
-                window.style.borderColor = color;
+                appWindow.style.borderColor = color;
             });
         }
 
@@ -729,7 +729,7 @@
 
         document.querySelectorAll('.window').forEach(window => {
             window.addEventListener('mousedown', () => {
-                updateWindowStack(window.id);
+                updateWindowStack(appWindow.id);
             });
         });
     </script>

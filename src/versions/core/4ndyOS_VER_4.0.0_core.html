@@ -1545,16 +1545,16 @@ print('Ready for enhanced computing!')"></textarea>
         }
 
         function openWindow(appId) {
-            const window = document.getElementById(appId);
-            if (!window) {
+            const appWindow = document.getElementById(appId);
+            if (!appWindow) {
                 console.error(`Window with ID ${appId} not found`);
                 return;
             }
 
             // Set initial state
-            window.style.display = 'flex';
-            window.style.opacity = '0';
-            window.style.transform = 'scale(0.85) translateY(20px)';
+            appWindow.style.display = 'flex';
+            appWindow.style.opacity = '0';
+            appWindow.style.transform = 'scale(0.85) translateY(20px)';
 
             updateWindowStack(appId);
             addToTaskbar(appId);
@@ -1565,7 +1565,7 @@ print('Ready for enhanced computing!')"></textarea>
             // Smooth animation
             if (typeof anime !== 'undefined') {
                 anime({
-                    targets: window,
+                    targets: appWindow,
                     scale: [0.85, 1],
                     translateY: [20, 0],
                     opacity: [0, 1],
@@ -1575,33 +1575,34 @@ print('Ready for enhanced computing!')"></textarea>
             } else {
                 // Fallback
                 setTimeout(() => {
-                    window.style.opacity = '1';
-                    window.style.transform = 'scale(1) translateY(0)';
+                    appWindow.style.opacity = '1';
+                    appWindow.style.transform = 'scale(1) translateY(0)';
                 }, 10);
             }
         }
 
         function closeWindow(appId) {
-            const window = document.getElementById(appId);
+            const appWindow = document.getElementById(appId);
+            if (!appWindow) return;
 
             // Play close sound
             playSound('close_app.mp3');
 
             if (typeof anime !== 'undefined') {
                 anime({
-                    targets: window,
+                    targets: appWindow,
                     scale: [1, 0.85],
                     translateY: [0, -20],
                     opacity: [1, 0],
                     duration: 300,
                     easing: 'cubicBezier(0.4, 0, 0.2, 1)',
                     complete: () => {
-                        window.style.display = 'none';
+                        appWindow.style.display = 'none';
                         removeFromTaskbar(appId);
                     }
                 });
             } else {
-                window.style.display = 'none';
+                appWindow.style.display = 'none';
                 removeFromTaskbar(appId);
             }
         }
@@ -1668,12 +1669,13 @@ print('Ready for enhanced computing!')"></textarea>
         }
 
         function toggleWindow(appId) {
-            const window = document.getElementById(appId);
-            if (window.style.display === 'none') {
-                window.style.display = 'flex';
+            const appWindow = document.getElementById(appId);
+            if (!appWindow) return;
+            if (appWindow.style.display === 'none') {
+                appWindow.style.display = 'flex';
                 updateWindowStack(appId);
             } else {
-                window.style.display = 'none';
+                appWindow.style.display = 'none';
             }
         }
 
@@ -1756,24 +1758,24 @@ print('Ready for enhanced computing!')"></textarea>
         updateClock();
 
         function updateWindowStack(windowId) {
-            const window = document.getElementById(windowId);
+            const appWindow = document.getElementById(windowId);
             highestZIndex += 1;
-            window.style.zIndex = highestZIndex;
+            appWindow.style.zIndex = highestZIndex;
         }
 
         // Enhanced window dragging functionality
         document.addEventListener('mousedown', (e) => {
             if (e.target.closest('.window-header') && !e.target.closest('.minimize') && !e.target.closest('.close')) {
                 const window = e.target.closest('.window');
-                const rect = window.getBoundingClientRect();
+                const rect = appWindow.getBoundingClientRect();
                 initialX = e.pageX - rect.left;
                 initialY = e.pageY - rect.top;
                 activeWindow = window;
                 isDragging = true;
-                updateWindowStack(window.id);
+                updateWindowStack(appWindow.id);
                 
                 // Add dragging class for better visual feedback
-                window.classList.add('dragging');
+                appWindow.classList.add('dragging');
                 document.body.style.cursor = 'grabbing';
                 document.body.style.userSelect = 'none';
             }
@@ -1832,7 +1834,7 @@ print('Ready for enhanced computing!')"></textarea>
             const outlineColor = localStorage.getItem('outlineColor');
             if (outlineColor) {
                 document.querySelectorAll('.window').forEach((window) => {
-                    window.style.borderColor = outlineColor;
+                    appWindow.style.borderColor = outlineColor;
                 });
                 const outlineColorInput = document.getElementById('outlineColor');
                 if (outlineColorInput) outlineColorInput.value = outlineColor;
@@ -1869,7 +1871,7 @@ print('Ready for enhanced computing!')"></textarea>
         function updateAppThemes() {
             // Update all windows to follow the new theme
             document.querySelectorAll('.window').forEach(window => {
-                const windowBody = window.querySelector('.window-body');
+                const windowBody = appWindow.querySelector('.window-body');
                 if (windowBody && !windowBody.querySelector('iframe')) {
                     // Only update windows that don't contain iframes
                     windowBody.style.background = 'var(--bg-secondary)';
@@ -1897,7 +1899,7 @@ print('Ready for enhanced computing!')"></textarea>
 
         function changeOutlineColor(color) {
             document.querySelectorAll('.window').forEach((window) => {
-                window.style.borderColor = color;
+                appWindow.style.borderColor = color;
             });
         }
 
@@ -2001,7 +2003,7 @@ print('Ready for enhanced computing!')"></textarea>
                 } else {
                     let appsHTML = '';
                     openWindows.forEach(window => {
-                        const title = window.querySelector('.window-header span').textContent;
+                        const title = appWindow.querySelector('.window-header span').textContent;
                         appsHTML += `<div class="file-item">${title}</div>`;
                     });
                     runningApps.innerHTML = appsHTML;
