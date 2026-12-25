@@ -1,44 +1,44 @@
 [
-  {
-    "command": "readme",
-    "name": "readme",
-    "path": "NeoM4trixApps/readme(4ndyTools).html",
-    "description": "Readme file"
-  },
-  {
-    "command": "4md",
-    "name": "4ndyMarkDown",
-    "path": "NeoM4trixApps/4ndyMarkDown.html",
-    "description": "Simple .md editor"
-  },
-  {
-    "command": "4px",
-    "name": "4ndyPixelArt.html",
-    "path": "NeoM4trixApps/4ndyPixelArt.html",
-    "description": "Simple Pixel Art maker"
-  },
-  {
-    "command": "4draw",
-    "name": "4ndyDraw",
-    "path": "NeoM4trixApps/4ndyDraw.html",
-    "description": "Drawing application"
-  },
-  {
-     "command": "4py",
-     "name": "4ndyPython",
-     "path": "NeoM4trixApps/4ndyPython.html",
-     "description": "simple Python editor"
-  },
-  {
-     "command": "4js",
-     "name": "4ndyJavascript",
-     "path": "NeoM4trixApps/4ndyJavascript.html",
-     "description": "simple javascript editor"
-  },
-  {
-     "command": "4html",
-     "name": "4ndyHTML editor",
-     "path": "NeoM4trixApps/4ndyHTML.html",
-     "description": "simple yet functional html editor"
-  }
+    {
+        "command": "readme",
+        "name": "readme",
+        "path": "readme(4ndyTools).html",
+        "description": "Readme file"
+    },
+    {
+        "command": "4md",
+        "name": "4ndyMarkDown",
+        "path": "4ndyMarkDown.html",
+        "description": "Simple .md editor"
+    },
+    {
+        "command": "4px",
+        "name": "4ndyPixelArt.html",
+        "path": "4ndyPixelArt.html",
+        "description": "Simple Pixel Art maker"
+    },
+    {
+        "command": "4draw",
+        "name": "4ndyDraw",
+        "path": "4ndyDraw.html",
+        "description": "Drawing application"
+    },
+    {
+        "command": "4py",
+        "name": "4ndyPython",
+        "path": "4ndyPython.html",
+        "description": "simple Python editor"
+    },
+    {
+        "command": "4js",
+        "name": "4ndyJavascript",
+        "path": "4ndyJavascript.html",
+        "description": "simple javascript editor"
+    },
+    {
+        "command": "4html",
+        "name": "4ndyHTML editor",
+        "path": "4ndyHTML.html",
+        "description": "simple yet functional html editor"
+    }
 ]

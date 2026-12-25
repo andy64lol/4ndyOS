@@ -2,43 +2,43 @@
     {
         "command": "readme",
         "name": "Readme",
-        "path": "NeoM4trixApps/readme.html",
+        "path": "readme.html",
         "description": "Readme file"
     },
     {
         "command": "draw",
         "name": "4ndyDraw",
-        "path": "NeoM4trixApps/4ndyDraw.html",
+        "path": "4ndyDraw.html",
         "description": "Drawing application"
     },
     {
         "command": "calc",
         "name": "Calculator",
-        "path": "NeoM4trixApps/calculator.html",
+        "path": "calculator.html",
         "description": "calculator application"
     },
     {
         "command": "files",
         "name": "files",
-        "path": "NeoM4trixApps/files.html",
+        "path": "files.html",
         "description": "files application"
     },
     {
         "command": "notes",
         "name": "notes",
-        "path": "NeoM4trixApps/notes.html",
+        "path": "notes.html",
         "description": "simple notes application"
     },
     {
         "command": "4py",
         "name": "4ndyPython",
-        "path": "NeoM4trixApps/4ndyPython.html",
+        "path": "4ndyPython.html",
         "description": "simple Python editor"
     },
     {
         "command": "4js",
         "name": "4ndyJavascript",
-        "path": "NeoM4trixApps/4ndyJavascript.html",
+        "path": "4ndyJavascript.html",
         "description": "simple javascript editor"
     },
     {
@@ -50,7 +50,7 @@
     {
         "command": "shield",
         "name": "shield.io badge creator",
-        "path": "NeoM4trixApps/shield_badge_creator_.html",
+        "path": "shield_badge_creator_.html",
         "description": "Basic shield.io badge creator for you"
     },
     {

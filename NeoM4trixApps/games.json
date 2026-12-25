@@ -2,13 +2,13 @@
     {
         "command": "readme",
         "name": "Readme",
-        "path": "NeoM4trixApps/readme(games).html",
+        "path": "readme(games).html",
         "description": "Readme file."
     },
     {
         "command": "24game",
         "name": "24 points game",
-        "path": "NeoM4trixApps/24game.html",
+        "path": "24game.html",
         "description": "24 points math game."
     },
     {
@@ -26,43 +26,43 @@
     {
         "command": "mc",
         "name": "Paper Minecraft",
-        "path": "NeoM4trixApps/Paper Minecraft .html",
+        "path": "Paper Minecraft .html",
         "description": "Paper Minecraft made in scratch (not mine! original by griffpatch and mod by highpandapanda1, packaged using Turbowarp)."
     },
     {
         "command": "clicker",
         "name": "Clicker Game",
-        "path": "NeoM4trixApps/clicker.html",
+        "path": "clicker.html",
         "description": "A simple clicker game."
     },
     {
         "command": "blb!",
         "name": "Block Blast!",
-        "path": "NeoM4trixApps/Block Blast! .html",
+        "path": "Block Blast! .html",
         "description": "A simple block blast clone."
     },
     {
         "command": "br",
         "name": "Backrooms",
-        "path": "NeoM4trixApps/Backrooms.html",
+        "path": "Backrooms.html",
         "description": "Backrooms 3d game."
     },
     {
         "command": "gm1",
         "name": "Games",
-        "path": "NeoM4trixApps/Games.html",
+        "path": "Games.html",
         "description": "A simple 3 in 1 game."
     },
     {
         "command": "mmb",
         "name": "My music box",
-        "path": "NeoM4trixApps/My music box.html",
+        "path": "My music box.html",
         "description": "A simple horror game, press space to rewind music box, do not let the musoc stop."
     },
     {
         "command": "ctb",
         "name": "Catch the Ball",
-        "path": "NeoM4trixApps/catchball.html",
+        "path": "catchball.html",
         "description": "A simple game where you catch falling stars."
     }
 ]

@@ -10,6 +10,13 @@ Welcome to **4ndyOS Emulation**, a web-based interface for launching different v
 Simply visit the following link to access 4ndyOS:
 👉 [4ndyOS Emulation](https://andy64lol.github.io/4ndyOS.github.io/index.html)
 
+## Project structure
+- `index.html` — main launcher menu
+- `versions/` — OS versions grouped by edition (`core/`, `m4trix/`, `neom4trix/`, `deepblue/`, `cyberdyne/`, `stellar/`)
+- `NeoM4trixApps/` — apps and JSON bundles used by NeoM4trix
+- `games/` — standalone game pages
+- `assets/`, `icons/`, `wallpapers/`, `music_and_sounds/` — static resources
+
 ## All editions:
 - Core:
 
