@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Clicker Game</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Epic Clicker Game</h1>
+        <div id="counter">0</div>
+        <button id="click-button">💙 Click Me! 💙</button>
+        <button id="upgrade-button" class="upgrade-button">Upgrade Click (+1 per click) - Cost: 10</button>
+        <button id="auto-clicker-button" class="upgrade-button">Upgrade Auto-Clicker (+1/sec) - Cost: 100</button>
+        <button id="auto-speed-button" class="upgrade-button">Upgrade Auto-Speed (Interval: 1000ms) - Cost: 500</button>
+        <p>Auto-click speed: <span id="auto-speed-display">1000</span>ms</p>
+        <div id="auto-clicker">🤖</div>
+    </div>
+    
+    <audio id="click-sound" src="https://www.myinstants.com/media/sounds/button-click.mp3"></audio>
+    <audio id="upgrade-sound" src="https://www.myinstants.com/media/sounds/level-up.mp3"></audio>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

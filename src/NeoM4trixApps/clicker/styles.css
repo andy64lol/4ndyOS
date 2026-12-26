@@ -1,0 +1,99 @@
+@keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #00b4db, #0083b0);
+            overflow: hidden;
+        }
+
+        .game-container {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #007acc;
+            font-size: 2em;
+            text-shadow: 2px 2px #005f99;
+        }
+
+        #counter {
+            font-size: 3em;
+            font-weight: bold;
+            color: #222;
+            animation: pulse 1s infinite;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            margin: 10px;
+        }
+
+        #click-button {
+            background-color: #007acc;
+            color: white;
+            font-size: 1.5em;
+            animation: pulse 1s infinite;
+        }
+
+        #click-button:active {
+            transform: scale(0.9);
+        }
+
+        .upgrade-button {
+            background-color: #0083b0;
+            color: white;
+            font-size: 1em;
+            padding: 10px 20px;
+        }
+
+        .upgrade-button:hover {
+            background-color: #006c8a;
+        }
+
+        .disabled {
+            background-color: gray !important;
+            cursor: not-allowed;
+        }
+
+        #auto-clicker {
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .click-effect {
+            position: absolute;
+            font-size: 2em;
+            color: #007acc;
+            font-weight: bold;
+            animation: rise 1s ease-in-out;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }

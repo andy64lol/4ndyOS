@@ -1,0 +1,37 @@
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .file-slot {
+            background: #fff;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .file-slot input {
+            width: 60%;
+            padding: 5px;
+        }
+        .file-slot button {
+            padding: 5px 10px;
+        }
+        .file-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .message {
+            text-align: center;
+            color: green;
+        }
+        .upload {
+            margin: 20px 0;
+            text-align: center;
+        }

@@ -2,43 +2,43 @@
     {
         "command": "readme",
         "name": "readme",
-        "path": "readme(4ndyTools).html",
+        "path": "readme(4ndyTools)/index.html",
         "description": "Readme file"
     },
     {
         "command": "4md",
         "name": "4ndyMarkDown",
-        "path": "4ndyMarkDown.html",
+        "path": "4ndyMarkDown/index.html",
         "description": "Simple .md editor"
     },
     {
         "command": "4px",
         "name": "4ndyPixelArt.html",
-        "path": "4ndyPixelArt.html",
+        "path": "4ndyPixelArt/index.html",
         "description": "Simple Pixel Art maker"
     },
     {
         "command": "4draw",
         "name": "4ndyDraw",
-        "path": "4ndyDraw.html",
+        "path": "4ndyDraw/index.html",
         "description": "Drawing application"
     },
     {
         "command": "4py",
         "name": "4ndyPython",
-        "path": "4ndyPython.html",
+        "path": "4ndyPython/index.html",
         "description": "simple Python editor"
     },
     {
         "command": "4js",
         "name": "4ndyJavascript",
-        "path": "4ndyJavascript.html",
+        "path": "4ndyJavascript/index.html",
         "description": "simple javascript editor"
     },
     {
         "command": "4html",
         "name": "4ndyHTML editor",
-        "path": "4ndyHTML.html",
+        "path": "4ndyHTML/index.html",
         "description": "simple yet functional html editor"
     }
 ]

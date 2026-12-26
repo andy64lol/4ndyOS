@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StellarOS</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+   
+    <div class="top-bar">
+        <h1>StellarOS</h1>
+        <div id="clock"></div>
+        <button class="power-button" onclick="window.location.href='menu/index.html'">Power Off</button>
+    </div>
+
+   
+    <div class="pages-container">
+        
+      <div class="page active" id="page1">
+            <div class="game-card" onclick="window.location.href='../../../games/thelastwar/index.html'">
+                <img src="../../../assets/icons/gameicons/thelastwar.svg" class="game-icon" alt="The last war">
+                <h3>The last war</h3>
+             </div>
+            
+        </div>
+
+       
+        <div class="page settings-page" id="settingsPage">
+            <div class="setting-item">
+                <h3>Themes</h3>
+                <div class="theme-preview default selected" onclick="selectTheme('default')"></div>
+                <div class="theme-preview dark" onclick="selectTheme('dark')"></div>
+                <div class="theme-preview retro" onclick="selectTheme('retro')"></div>
+            </div>
+        </div>
+    </div>
+
+   
+    <div class="bottom-bar">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMyAxOGgxOHYtMkgzdjJ6bTAtNWgxOHYtMkgzdjJ6bTAtNWgxOHYtMkgzdjJ6Ii8+PC9zdmc+" 
+             class="nav-icon" alt="Menu" onclick="showMainMenu()">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNMTkuMTQgMTIuOTRjLjA0LS4zLjA2LS42MS4wNi0uOTRzLS4wMi0uNjQtLjA2LS45NGwxLjkzLTEuNWMuMTgtLjE0LjIzLS40MS4xMi0uNjJsLTEuODEtMy4xNmMtLjEyLS4yMi0uMzctLjMtLjU5LS4yMmwtMi4yMS44OGMtLjQyLS4zMi0uODgtLjU4LTEuMzgtLjc4TDE0IDIuMzRjLS4wNC0uMjQtLjI0LS40Mi0uNDktLjQySDkuOTljLS4yNSAwLS40NS4xOC0uNDkuNDJsLS4zNCAyLjExYy0uNDkuMi0uOTUuNDctMS4zNy43OWwtMi4yMS0uODhjLS4yMi0uMDgtLjQ3IDAtLjU5LjIyTDIuNzQgOC40M2MtLjEyLjIxLS4wOC40Ny4xMi42MmwxLjkzIDEuNTFjLS4wNC4zLS4wNi42MS0uMDYuOTRzLjAyLjY0LjA2Ljk0TDIuNzQgMTQuNWMtLjE4LjE0LS4yMy40MS0uMTIuNjJsMS44MSAzLjE2Yy4xMi4yMi4zNy4zLjU5LjIybDIuMjEtLjg4Yy40Mi4zMi44OC41OCAxLjM4Ljc4bC4zNCAyLjExYy4wNC4yNC4yNC40Mi40OS40Mmg0LjAyYy4yNSAwIC40NS0uMTguNDktLjQybC4zNC0yLjExYy40OS0uMi45NS0uNDcgMS4zNy0uNzlsMi4yMS44OGMuMjIuMDguNDcgMCAuNTktLjIybDEuODEtMy4xNmMuMTItLjIxLjA4LS40Ny0uMTItLjYybC0xLjkzLTEuNXptLTcuNDggMy42NmMtMS45MyAwLTMuNS0xLjU3LTMuNS0zLjVzMS41Ny0zLjUgMy41LTMuNSAzLjUgMS41NyAzLjUgMy41LTEuNTcgMy41LTMuNSAzLjV6Ii8+PC9zdmc+" 
+             class="nav-icon" alt="Settings" onclick="showSettings()">
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

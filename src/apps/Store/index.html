@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberBlack Bazaar 2.0</title>
+  
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="store-container">
+    <h1>Welcome to CyberBlack Bazaar 2.0</h1>
+    <p>Your anonymous market for rare and exotic goods.</p>
+    <input type="text" id="search" placeholder="Search items..." onkeyup="filterItems()">
+    
+    <div id="marketplace"></div>
+    
+    <div class="checkout">
+      <h3>Cart</h3>
+      <ul id="cart-list"></ul>
+      <p id="total">Total: 0 BTC</p>
+      <button onclick="showCheckoutModal()">Initiate Transaction</button>
+    </div>
+    
+    <div class="legal-disclaimer">
+      <h3>Legal Disclaimer:</h3>
+      <p>⚠ Some items may contain substances that can have stimulating effects. Please use with caution and ensure you are in a safe environment when consuming these products. The seller is not liable for any adverse reactions or misuse of the products sold here.</p>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Checkout Confirmation</h2>
+      <p id="checkoutSummary"></p>
+      <button onclick="finalizeTransaction()">Confirm Purchase</button>
+    </div>
+  </div>
+
+  
+    <script src="main.js"></script>
+</body>
+</html>

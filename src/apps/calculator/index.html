@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - DeepBlueOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Calculator</h1>
+        </div>
+        
+        <!-- Display -->
+        <div class="bg-gray-900 rounded-xl p-4 mb-6">
+            <div class="text-right">
+                <div id="previous-operation" class="text-gray-400 text-sm h-4 overflow-hidden"></div>
+                <div id="current-display" class="display text-white text-3xl font-mono min-h-12 flex items-end justify-end">0</div>
+            </div>
+        </div>
+        
+        <!-- Memory Display -->
+        <div id="memory-display" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-2 mb-4">
+            <div class="text-sm text-blue-700">Memory: <span id="memory-value">0</span></div>
+        </div>
+        
+        <!-- Buttons Grid -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Memory Row -->
+            <button class="calc-button bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-lg font-medium transition-colors" onclick="memoryRecall()">MR</button>
+            <button class="calc-button bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-lg font-medium transition-colors" onclick="memoryClear()">MC</button>
+            <button class="calc-button bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-lg font-medium transition-colors" onclick="memoryAdd()">M+</button>
+            <button class="calc-button bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-lg font-medium transition-colors" onclick="memorySubtract()">M-</button>
+            
+            <!-- Function Row -->
+            <button class="calc-button bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="clearAll()">C</button>
+            <button class="calc-button bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="clearEntry()">CE</button>
+            <button class="calc-button bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="backspace()">⌫</button>
+            <button class="calc-button bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="inputOperator('÷')">÷</button>
+            
+            <!-- Number Row 1 -->
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('7')">7</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('8')">8</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('9')">9</button>
+            <button class="calc-button bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="inputOperator('×')">×</button>
+            
+            <!-- Number Row 2 -->
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('4')">4</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('5')">5</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('6')">6</button>
+            <button class="calc-button bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="inputOperator('-')">-</button>
+            
+            <!-- Number Row 3 -->
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('1')">1</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('2')">2</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('3')">3</button>
+            <button class="calc-button bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="inputOperator('+')">+</button>
+            
+            <!-- Bottom Row -->
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="toggleSign()">±</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputNumber('0')">0</button>
+            <button class="calc-button bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-lg font-medium transition-colors" onclick="inputDecimal()">.</button>
+            <button class="calc-button bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-medium transition-colors" onclick="calculate()">=</button>
+        </div>
+        
+        <!-- Scientific Functions (Initially Hidden) -->
+        <div id="scientific-panel" class="hidden mt-4 p-4 bg-gray-50 rounded-lg">
+            <div class="grid grid-cols-4 gap-2">
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('sin')">sin</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('cos')">cos</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('tan')">tan</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('log')">log</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('ln')">ln</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('sqrt')">√</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('square')">x²</button>
+                <button class="calc-button bg-purple-500 hover:bg-purple-600 text-white py-2 rounded text-sm" onclick="scientificFunction('power')">x^y</button>
+            </div>
+        </div>
+        
+        <!-- Toggle Scientific Mode -->
+        <div class="mt-4 text-center">
+            <button id="scientific-toggle" class="text-blue-500 hover:text-blue-700 text-sm font-medium" onclick="toggleScientific()">
+                Show Scientific Functions
+            </button>
+        </div>
+        
+        <!-- History Panel -->
+        <div id="history-panel" class="hidden mt-4 p-4 bg-gray-50 rounded-lg max-h-40 overflow-y-auto">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-medium text-gray-700">History</h3>
+                <button class="text-red-500 hover:text-red-700 text-sm" onclick="clearHistory()">Clear</button>
+            </div>
+            <div id="history-list" class="space-y-1">
+                <div class="text-sm text-gray-500 text-center">No calculations yet</div>
+            </div>
+        </div>
+        
+        <!-- Toggle History -->
+        <div class="mt-2 text-center">
+            <button id="history-toggle" class="text-blue-500 hover:text-blue-700 text-sm font-medium" onclick="toggleHistory()">
+                Show History
+            </button>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DeepBlueOS - A modern web-based operating system interface">
+    <title>DeepBlueOS</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <span id="time" role="timer" aria-live="polite"></span>
+    </header>
+
+    <main id="main-content">
+        <div id="iframe-container">
+            <iframe id="app-iframe" src="" title="Application Display" loading="lazy"></iframe>
+        </div>
+    </main>
+
+    <div id="app-drawer" role="navigation" aria-label="Application Drawer">
+        <button class="app-icon" style="background-image:url('../../../assets/icons/notes.png');" aria-label="Open Notes" onclick="openApp('notes')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/settings.png');" aria-label="Open Settings" onclick="openSettings()"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/search.png');" aria-label="Open Search" onclick="openApp('search')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/calculator.png');" aria-label="Open Calculator" onclick="openApp('calculator')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/media.png');" aria-label="Open Media" onclick="openApp('media')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/files.png');" aria-label="Open Files" onclick="openApp('files')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/terminal.png');" aria-label="Open Terminal" onclick="openApp('terminal')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/bilibili.png');" aria-label="Open Bilibili" onclick="openApp('bilibili')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/user.png');" aria-label="Open User" onclick="openApp('user')"></button>
+        <button class="app-icon" style="background-image:url('../../../assets/icons/shutdown.png');" aria-label="Open Shutdown Menu" onclick="openShutdownMenu()"></button>
+    </div>
+
+    <div id="shutdown-menu" role="dialog" aria-labelledby="shutdown-title" aria-hidden="true">
+        <h3 id="shutdown-title">Shutdown Menu</h3>
+        <button onclick="shutdown()">Shutdown</button>
+        <button onclick="reboot()">Reboot</button>
+        <button onclick="closeShutdownMenu()">Cancel</button>
+    </div>
+
+    <div id="settings-menu" role="dialog" aria-labelledby="settings-title" aria-hidden="true">
+        <h3 id="settings-title">Settings</h3>
+        <label for="theme">Theme:</label>
+        <select id="theme" onchange="changeTheme(this.value)">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+        <button onclick="closeSettingsMenu()">Close</button>
+    </div>
+
+    <div id="reboot-animation" aria-live="assertive">Rebooting...</div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

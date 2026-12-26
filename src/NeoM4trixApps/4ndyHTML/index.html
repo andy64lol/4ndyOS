@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyHTML Editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="editor-pane">
+            <div class="toolbar">
+                <div class="mode-selector">
+                    <button class="mode-btn active" data-mode="html">
+                        <img src="https://www.w3.org/html/logo/badge/html5-badge-h-solo.png" alt="HTML5">
+                    </button>
+                    <button class="mode-btn" data-mode="css">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS3">
+                    </button>
+                    <button class="mode-btn" data-mode="js">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg" alt="JavaScript">
+                    </button>
+                </div>
+                <button class="btn" id="run-button">
+                    <img src="https://fonts.gstatic.com/s/i/materialicons/play_arrow/v6/24px.svg" alt="Run">
+                </button>
+                <label class="btn">
+                    <input type="checkbox" id="auto-update" hidden>
+                    <img src="https://fonts.gstatic.com/s/i/materialicons/autorenew/v6/24px.svg" alt="Auto Update">
+                </label>
+            </div>
+            <div id="editor"></div>
+        </div>
+        <div class="preview-pane">
+            <iframe id="preview"></iframe>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.15.2/ace.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.5/split.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

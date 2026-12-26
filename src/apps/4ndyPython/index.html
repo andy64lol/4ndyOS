@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyPython Editor</title>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>4ndyPython Editor</h1>
+        <label for="pythonCode">Python Code:</label>
+        <textarea id="pythonCode" rows="10" placeholder="Write your Python code here...">print("Hello from Python!")</textarea>
+        <br>
+        <button onclick="runPython()">Run Python</button>
+        
+        <h2>Output:</h2>
+        <textarea id="output" rows="10" readonly placeholder="Output will be displayed here..."></textarea>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

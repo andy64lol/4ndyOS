@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyDraw</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>4ndyDraw 🎨</h1>
+    <div id="toolbar">
+        <button class="active" data-tool="brush">Brush</button>
+        <button data-tool="eraser">Eraser</button>
+        <input type="color" id="color" value="#000000">
+        <input type="range" id="size" min="1" max="100" value="5">
+        <span id="sizeValue">5px</span>
+        <button id="undo">Undo</button>
+        <button id="redo">Redo</button>
+        <button id="clear">Clear</button>
+        <button id="save">Save As</button>
+    </div>
+    <canvas id="canvas" width="800" height="600"></canvas>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

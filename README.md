@@ -13,12 +13,17 @@ Simply visit the following link to access 4ndyOS:
 ## Project structure
 - `src/` — site source (built/deployed by GitHub Pages workflow)
   - `index.html` — main launcher menu
-  - `4ndyOSspecialver.html` — special version page
-  - `versions/` — OS versions grouped by edition (`core/`, `m4trix/`, `neom4trix/`, `deepblue/`, `cyberdyne/`, `stellar/`)
-  - `NeoM4trixApps/` — apps and JSON bundles used by NeoM4trix
-  - `games/` — standalone game pages
-  - `apps/` — app pages
+  - `4ndyOSspecialver/` — special version page (`index.html`, `styles.css`, `main.js`)
+  - `versions/` — OS versions grouped by edition (`core/`, `m4trix/`, `neom4trix/`, `deepblue/`, `cyberdyne/`, `stellar/`), each OS in its own folder
+  - `NeoM4trixApps/` — NeoM4trix apps and JSON bundles, each app in its own folder
+  - `games/` — standalone game pages, each in its own folder
+  - `apps/` — app pages, each in its own folder
   - `assets/` — static resources (`icons/`, `wallpapers/`, `music_and_sounds/`, images)
+
+Each app/OS folder follows:
+- `index.html`
+- `styles.css` (when present)
+- `main.js` (when present)
 
 ## All editions:
 - Core:

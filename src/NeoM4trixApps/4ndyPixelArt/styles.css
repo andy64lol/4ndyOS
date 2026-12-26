@@ -1,0 +1,116 @@
+:root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #ecf0f1;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tools-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 200px;
+        }
+
+        .grid-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-controls input {
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .color-swatch.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        .current-color {
+            width: 100%;
+            height: 50px;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        button {
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover, button.active {
+            background: var(--secondary-color);
+        }
+
+        .grid-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .pixel-grid {
+            display: grid;
+            gap: 0;
+            border: 1px solid #ddd;
+            grid-auto-rows: 20px;
+        }
+
+        .pixel-cell {
+            background: white;
+            border: 1px solid #eee;
+            cursor: crosshair;
+            transition: background 0.1s;
+        }
+
+        .pixel-cell:hover {
+            filter: brightness(0.95);
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 40px;
+            padding: 0;
+            border: none;
+            cursor: pointer;
+        }

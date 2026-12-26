@@ -2,13 +2,13 @@
     {
         "command": "readme",
         "name": "Readme",
-        "path": "readme(games).html",
+        "path": "readme(games)/index.html",
         "description": "Readme file."
     },
     {
         "command": "24game",
         "name": "24 points game",
-        "path": "24game.html",
+        "path": "24game/index.html",
         "description": "24 points math game."
     },
     {
@@ -26,43 +26,43 @@
     {
         "command": "mc",
         "name": "Paper Minecraft",
-        "path": "Paper Minecraft .html",
+        "path": "Paper Minecraft/index.html",
         "description": "Paper Minecraft made in scratch (not mine! original by griffpatch and mod by highpandapanda1, packaged using Turbowarp)."
     },
     {
         "command": "clicker",
         "name": "Clicker Game",
-        "path": "clicker.html",
+        "path": "clicker/index.html",
         "description": "A simple clicker game."
     },
     {
         "command": "blb!",
         "name": "Block Blast!",
-        "path": "Block Blast! .html",
+        "path": "Block Blast!/index.html",
         "description": "A simple block blast clone."
     },
     {
         "command": "br",
         "name": "Backrooms",
-        "path": "Backrooms.html",
+        "path": "Backrooms/index.html",
         "description": "Backrooms 3d game."
     },
     {
         "command": "gm1",
         "name": "Games",
-        "path": "Games.html",
+        "path": "Games/index.html",
         "description": "A simple 3 in 1 game."
     },
     {
         "command": "mmb",
         "name": "My music box",
-        "path": "My music box.html",
+        "path": "My music box/index.html",
         "description": "A simple horror game, press space to rewind music box, do not let the musoc stop."
     },
     {
         "command": "ctb",
         "name": "Catch the Ball",
-        "path": "catchball.html",
+        "path": "catchball/index.html",
         "description": "A simple game where you catch falling stars."
     }
 ]

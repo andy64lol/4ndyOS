@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyMarkDown</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="toolbar">
+        <input type="file" id="fileInput" class="file-input" accept=".md">
+        <label for="fileInput" class="btn">
+            <i class="fas fa-folder-open"></i>
+            Open
+        </label>
+        <button class="btn" onclick="downloadMD()">
+            <i class="fas fa-download"></i>
+            Save
+        </button>
+        <button class="btn" onclick="toggleDarkMode()">
+            <i class="fas fa-moon"></i>
+            Theme
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="pane">
+            <textarea id="editor" placeholder="# Start writing your Markdown here..."></textarea>
+        </div>
+        <div class="resizer" id="resizer"></div>
+        <div class="pane">
+            <div id="preview"></div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <span id="charCount">Characters: 0</span>
+        <span id="wordCount">Words: 0</span>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

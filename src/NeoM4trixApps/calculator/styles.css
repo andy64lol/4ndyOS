@@ -1,0 +1,10 @@
+body { font-family: 'Inter', sans-serif; }
+        .calc-button {
+            transition: all 0.1s ease;
+        }
+        .calc-button:active {
+            transform: scale(0.95);
+        }
+        .display {
+            font-family: 'Courier New', monospace;
+        }

@@ -1,0 +1,178 @@
+body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0078d7;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #desktop {
+            flex: 1;
+            background: #f0f0f0; 
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 20px;
+            gap: 20px;
+            position: relative;
+        }
+
+        .icon {
+            width: 80px;
+            text-align: center;
+            cursor: pointer;
+            background: white; 
+            border: 1px solid #ccc; 
+            border-radius: 5px;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .icon:hover {
+            transform: scale(1.05);
+        }
+
+        .icon img {
+            width: 60px;
+            height: 60px;
+        }
+
+        .taskbar {
+            height: 50px;
+            background-color: #333; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            color: white;
+            font-size: 14px;
+            border-top: 2px solid #0078d7; 
+        }
+
+        .taskbar .open-apps {
+            display: flex;
+            gap: 10px;
+        }
+
+        .taskbar .open-app {
+            padding: 5px 10px;
+            background: #444;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .taskbar .open-app:hover {
+            background: #666;
+        }
+
+        .taskbar .shutdown {
+            padding: 5px 10px;
+            background: red;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .taskbar .shutdown-menu {
+            display: none;
+            position: absolute;
+            background: #444;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            right: 0;
+            top: 50px;
+        }
+
+        .taskbar .shutdown-menu div {
+            padding: 5px 10px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .taskbar .shutdown-menu div:hover {
+            background: #666;
+        }
+
+        .window {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            width: 600px;
+            height: 400px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 1px solid #ccc; 
+            border-radius: 5px;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            resize: both;
+            overflow: auto;
+            z-index: 10;
+        }
+
+        .window-header {
+            background-color: #0078d7; 
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            cursor: move;
+        }
+
+        .window-header .close {
+            cursor: pointer;
+            color: red;
+        }
+
+        .window-header .minimize {
+            cursor: pointer;
+            color: yellow;
+            margin-right: 10px;
+        }
+
+        .window-body {
+            flex: 1;
+            padding: 10px;
+            overflow: auto;
+        }
+
+        .settings {
+            font-size: 16px;
+        }
+
+        .settings h2 {
+            margin: 0 0 10px 0;
+        }
+
+        .settings label {
+            margin-right: 10px;
+        }
+
+        .settings button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background-color: #0078d7;
+            color : white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .settings button:hover {
+            background-color: #0056a1;
+        }
+
+        .version-info {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+        }

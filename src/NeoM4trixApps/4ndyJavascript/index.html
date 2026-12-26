@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyJavaScript Interpreter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/javascript/javascript.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>4ndyJavaScript Interpreter</h1>
+        <div class="editor-container">
+            <textarea id="jsCode" placeholder="Write your JavaScript code here...">console.log("Hello World!");</textarea>
+        </div>
+        <div class="button-container">
+            <button onclick="runJavaScript()">Run JavaScript</button>
+        </div>
+        <h2>Output:</h2>
+        <div class="output-container" id="output"></div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

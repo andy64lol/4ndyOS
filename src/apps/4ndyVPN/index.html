@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4ndyVPN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet" />
+  
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>4ndyVPN</h1>
+      <p>Secure your connection and browse anonymously</p>
+    </header>
+    <div class="btn-group">
+      <button onclick="connectVPN()">Connect</button>
+      <button onclick="disconnectVPN()">Disconnect</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>IP Address</th>
+          <th>Server Connected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="status">Disconnected</td>
+          <td id="ipAddress">-</td>
+          <td id="location">-</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+    <script src="main.js"></script>
+</body>
+</html>

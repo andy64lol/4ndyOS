@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyOS CyberDyne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="desktop">
+        <div class="icon" onclick="openWindow('terminal')">
+            <img src="../../../assets/icons/HackerTerminal.png" alt="Terminal">
+            <p>Terminal</p>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <div class="start-menu-icon" onclick="toggleStartMenu()">4</div>
+        <div class="open-apps" id="openApps"></div>
+        <div id="clock"></div>
+    </div>
+
+    <div class="start-menu" id="startMenu">
+        <div class="app-item" onclick="openWindow('terminal')">Terminal</div>
+        <div class="shutdown-button" onclick="showShutdownMenu()">Turn Off</div>
+    </div>
+
+    <div id="terminal" class="window">
+        <div class="window-header">
+            <span>Terminal</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('terminal')">_</span>
+                <span class="close" onclick="closeWindow('terminal')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/CyberDyneTerminal/index.html" style="width: 100%; height: 100%; border: none; background: #000;"></iframe>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        #toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: #ddd;
+            border-radius: 8px;
+            margin: 10px;
+        }
+        button {
+            padding: 8px;
+            border: 2px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+            background: white;
+        }
+        button.active {
+            background: #666;
+            color: white;
+        }
+        canvas {
+            border: 2px solid #333;
+            background: white;
+            cursor: crosshair;
+        }

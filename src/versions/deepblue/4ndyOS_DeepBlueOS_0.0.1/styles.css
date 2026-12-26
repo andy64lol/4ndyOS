@@ -1,0 +1,170 @@
+body {
+            background: url('../../../assets/wallpapers/wallpaper_001.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #333333;
+            font-family: 'Roboto', Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background: rgba(0, 128, 255, 0.9);
+            text-align: right;
+            padding: 10px 20px;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        #app-drawer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+        .app-icon {
+            width: 56px;
+            height: 56px;
+            background-size: cover;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(200, 200, 200, 0.9); 
+        }
+        .app-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        #iframe-container {
+            position: absolute;
+            top: 60px;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            overflow: hidden;
+            transition: background 0.3s;
+            display: none;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        #shutdown-menu, #settings-menu {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #f9f9f9;
+            border-radius: 16px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            z-index: 1000;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        #shutdown-menu button, #settings-menu button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(0, 128, 255, 0.8);
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #shutdown-menu button:hover, #settings-menu button:hover {
+            background: rgba(0, 102, 204, 0.8);
+        }
+        #reboot-animation {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            z-index: 1000;
+            animation: fadeOut 2s forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .close-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 10px 20px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+        .close-btn:hover {
+            background: darkred;
+        }
+        @media (max-width: 600px) {
+            .app-icon {
+                width: 48px;
+                height: 48px;
+            }
+            #app-drawer {
+                height: 70px;
+            }
+            #iframe-container {
+                top: 60px;
+                bottom: 70px;
+            }
+        }
+        .dark-theme {
+            background-color: rgba(30, 30, 30, 0.9);
+            color: #ffffff;
+        }
+        .dark-theme header {
+            background: rgba(0, 128, 255, 0.7);
+        }
+        .dark-theme #app-drawer {
+            background: rgba(30, 30, 30, 0.9);
+        }
+        .dark-theme #iframe-container {
+            background: rgba(30, 30, 30, 0.9);
+        }
+        .dark-theme #shutdown-menu, .dark-theme #settings-menu {
+            background: #1e1e1e;
+        }
+        .dark-theme #shutdown-menu button, .dark-theme #settings-menu button {
+            background: rgba(0, 128, 255, 0.8);
+            color: white;
+        }
+        .dark-theme .app-icon {
+            background-color: rgba(255, 255, 255, 0.3); 
+        }

@@ -1,0 +1,124 @@
+:root {
+            --bg-color: #1a1a1a;
+            --toolbar-bg: #2d2d2d;
+            --button-bg: #363636;
+            --button-hover: #404040;
+            --accent-color: #4CAF50;
+            --gutter-color: #333;
+            --text-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .editor-pane {
+            width: 50%;
+            height: 100%;
+            position: relative;
+        }
+
+        .preview-pane {
+            width: 50%;
+            height: 100%;
+            background: #fff;
+        }
+
+        .toolbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: var(--toolbar-bg);
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 12px;
+        }
+
+        .btn {
+            background: var(--button-bg);
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--button-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn img {
+            width: 24px;
+            height: 24px;
+        }
+
+        #editor {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        #preview {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mode-btn {
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--button-bg);
+            border-color: var(--accent-color);
+        }
+
+        .mode-btn img {
+            width: 28px;
+            height: 28px;
+        }
+
+        .gutter {
+            background: var(--gutter-color);
+            cursor: col-resize;
+        }
+
+        #auto-update {
+            margin-right: 6px;
+        }
+
+${this.modes.css.content}

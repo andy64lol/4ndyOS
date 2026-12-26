@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>4ndyOS VER 4.0.0 Core</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Iceland&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/brython@3.11.0/brython.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/brython@3.11.0/brython_stdlib.js"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Live boot: no login/password -->
+    <div id="desktop">
+        <div class="icon" onclick="openWindow('app2')">
+            <img src="../../../assets/icons/search.png" alt="360 Search" />
+            <p>360 Search</p>
+        </div>
+        <div class="icon" onclick="openWindow('app3')">
+            <img src="../../../assets/icons/bilibili.png" alt="Bilibili" />
+            <p>Bilibili</p>
+        </div>
+        <div class="icon" onclick="openWindow('terminal')">
+            <img src="../../../assets/icons/terminal.png" alt="Terminal" />
+            <p>Terminal</p>
+        </div>
+        <div class="icon" onclick="openWindow('calculator')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">🧮</div>
+            <p>Calculator Pro</p>
+        </div>
+        <div class="icon" onclick="openWindow('clicker')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">🎯</div>
+            <p>Clicker Game</p>
+        </div>
+        <div class="icon" onclick="openWindow('files')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a855f7 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">📁</div>
+            <p>File Manager</p>
+        </div>
+        <div class="icon" onclick="openWindow('notes')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">📝</div>
+            <p>Smart Notes</p>
+        </div>
+        <div class="icon" onclick="openWindow('settings')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #4b5563 0%, #6b7280 50%, #9ca3af 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">⚙️</div>
+            <p>System Settings</p>
+        </div>
+        <div class="icon" onclick="openWindow('andyDraw')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">🎨</div>
+            <p>4ndyDraw Pro</p>
+        </div>
+        
+        <div class="icon" onclick="openWindow('info')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue) 50%, var(--accent-purple) 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">ℹ️</div>
+            <p>System Info</p>
+        </div>
+        
+        <div class="icon" onclick="openWindow('taskManager')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">⚡</div>
+            <p>Task Manager</p>
+        </div>
+
+        <div class="icon" onclick="openWindow('textEditor')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">📄</div>
+            <p>Text Editor</p>
+        </div>
+        
+        <div class="icon" onclick="openWindow('imageViewer')">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 8px;">🖼️</div>
+            <p>Image Viewer</p>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <div class="start-menu-icon" onclick="toggleStartMenu()">4</div>
+        <div class="open-apps" id="openApps"></div>
+        <div id="clock"></div>
+    </div>
+
+    <div class="start-menu" id="startMenu">
+        <div class="app-item" onclick="openWindow('app2')">🔍 360 Search</div>
+        <div class="app-item" onclick="openWindow('app3')">📺 Bilibili</div>
+        <div class="app-item" onclick="openWindow('terminal')">💻 Terminal</div>
+        <div class="app-item" onclick="openWindow('calculator')">🧮 Calculator</div>
+        <div class="app-item" onclick="openWindow('clicker')">🎯 Clicker</div>
+        <div class="app-item" onclick="openWindow('files')">📁 Files</div>
+        <div class="app-item" onclick="openWindow('notes')">📝 Notes</div>
+        <div class="app-item" onclick="openWindow('andyDraw')">🎨 4ndyDraw</div>
+        <div class="app-item" onclick="openWindow('info')">ℹ️ System Info</div>
+        <div class="app-item" onclick="openWindow('taskManager')">⚡ Task Manager</div>
+        <div class="app-item" onclick="openWindow('textEditor')">📄 Text Editor</div>
+        <div class="app-item" onclick="openWindow('imageViewer')">🖼️ Image Viewer</div>
+        <div class="app-item" onclick="openWindow('settings')">⚙️ Settings</div>
+        <div class="shutdown-button" onclick="showShutdownMenu()">🔌 Turn Off</div>
+    </div>
+
+    <!-- Windows -->
+    <div id="app2" class="window">
+        <div class="window-header">
+            <span>360 Search</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('app2')">_</span>
+                <span class="close" onclick="closeWindow('app2')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="https://m.so.com/" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="app3" class="window">
+        <div class="window-header">
+            <span>Bilibili</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('app3')">_</span>
+                <span class="close" onclick="closeWindow('app3')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="https://www.bilibili.com" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="terminal" class="window">
+        <div class="window-header">
+            <span>Terminal</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('terminal')">_</span>
+                <span class="close" onclick="closeWindow('terminal')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/4ndyTerminal/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="calculator" class="window" style="width: 350px; height: 500px;">
+        <div class="window-header">
+            <span>🧮 Calculator Pro</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('calculator')">_</span>
+                <span class="close" onclick="closeWindow('calculator')">X</span>
+            </span>
+        </div>
+        <div class="window-body" style="padding: 0; background: var(--bg-secondary);">
+            <div class="resize-handle"></div>
+            <div style="padding: 20px; color: var(--text-primary);">
+                <div id="calc-display" style="background: #1a1a1a; color: #00ff00; padding: 15px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 24px; text-align: right; margin-bottom: 20px; min-height: 60px; border: 1px solid var(--glass-border);">0</div>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                    <button onclick="clearCalc()" class="calc-btn calc-special">C</button>
+                    <button onclick="calcInput('±')" class="calc-btn calc-special">±</button>
+                    <button onclick="calcInput('%')" class="calc-btn calc-special">%</button>
+                    <button onclick="calcInput('/')" class="calc-btn calc-operator">÷</button>
+                    
+                    <button onclick="calcInput('7')" class="calc-btn">7</button>
+                    <button onclick="calcInput('8')" class="calc-btn">8</button>
+                    <button onclick="calcInput('9')" class="calc-btn">9</button>
+                    <button onclick="calcInput('*')" class="calc-btn calc-operator">×</button>
+                    
+                    <button onclick="calcInput('4')" class="calc-btn">4</button>
+                    <button onclick="calcInput('5')" class="calc-btn">5</button>
+                    <button onclick="calcInput('6')" class="calc-btn">6</button>
+                    <button onclick="calcInput('-')" class="calc-btn calc-operator">−</button>
+                    
+                    <button onclick="calcInput('1')" class="calc-btn">1</button>
+                    <button onclick="calcInput('2')" class="calc-btn">2</button>
+                    <button onclick="calcInput('3')" class="calc-btn">3</button>
+                    <button onclick="calcInput('+')" class="calc-btn calc-operator">+</button>
+                    
+                    <button onclick="calcInput('0')" class="calc-btn" style="grid-column: span 2;">0</button>
+                    <button onclick="calcInput('.')" class="calc-btn">.</button>
+                    <button onclick="calculateResult()" class="calc-btn calc-equals">=</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="clicker" class="window">
+        <div class="window-header">
+            <span>Clicker</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('clicker')">_</span>
+                <span class="close" onclick="closeWindow('clicker')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/clicker/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="files" class="window">
+        <div class="window-header">
+            <span>Files</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('files')">_</span>
+                <span class="close" onclick="closeWindow('files')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/files/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="notes" class="window">
+        <div class="window-header">
+            <span>Notes</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('notes')">_</span>
+                <span class="close" onclick="closeWindow('notes')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/notes/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="andyDraw" class="window">
+        <div class="window-header">
+            <span>4ndyDraw</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('andyDraw')">_</span>
+                <span class="close" onclick="closeWindow('andyDraw')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/draw/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="pythonConsole" class="window" style="width: 700px; height: 550px;">
+        <div class="window-header">
+            <span>🐍 Python Lab - Enhanced Edition</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('pythonConsole')">_</span>
+                <span class="close" onclick="closeWindow('pythonConsole')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <div class="enhanced-features">
+                <h3>🚀 Enhanced Python Environment</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 15px;">
+                    Full Python runtime with modern libraries integration
+                </p>
+                
+                <textarea class="python-input" id="python-input" 
+                         placeholder="# Enhanced Python Lab - 4ndyOS VER 4.0.0
+print('Welcome to the enhanced Python environment!')
+print('Powered by Pyodide with modern web libraries')
+
+# Try some basic operations
+import math
+result = math.sqrt(16)
+print(f'Square root of 16: {result}')
+
+# Libraries available on demand
+print('Ready for enhanced computing!')"></textarea>
+                
+                <div style="margin-bottom: 15px;">
+                    <button class="btn btn-primary" onclick="runPython()">▶️ Run Code</button>
+                    <button class="btn btn-secondary" onclick="clearPython()">🗑️ Clear</button>
+                    <button class="btn btn-secondary" onclick="loadPyodide()">📦 Load Pyodide</button>
+                </div>
+                
+                <div class="python-console" id="python-output">
+                    <div style="color: #00ff00;">🐍 Python Lab Enhanced Edition Ready</div>
+                    <div style="color: #fbbf24;">💡 Click "Load Pyodide" for full Python support with NumPy, Matplotlib</div>
+                    <div style="color: #06b6d4;">🔗 Integrated with Alpine.js, Anime.js, Lodash, HTMX</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="info" class="window" style="width: 600px; height: 500px;">
+        <div class="window-header">
+            <span>ℹ️ System Information</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('info')">_</span>
+                <span class="close" onclick="closeWindow('info')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <div class="enhanced-features">
+                <h3>🖥️ 4ndyOS VER 4.0.0 Core</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Enhanced Edition with Modern Libraries</p>
+                
+                <div class="version-info" style="margin-top: 0;">
+                    <h4 style="color: var(--accent-blue); margin-bottom: 15px;">📋 System Details</h4>
+                    <div style="display: grid; gap: 10px; font-size: 14px;">
+                        <div><strong>Version:</strong> 4ndyOS VER 4.0.0 Core</div>
+                        <div><strong>Edition:</strong> Enhanced with Modern Libraries</div>
+                        <div><strong>Architecture:</strong> Web-based Operating System</div>
+                        <div><strong>Build Date:</strong> <span id="build-date"></span></div>
+                        <div><strong>Browser:</strong> <span id="browser-info"></span></div>
+                    </div>
+                </div>
+
+                <div class="version-info">
+                    <h4 style="color: var(--accent-green); margin-bottom: 15px;">🔧 Integrated Libraries</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 13px;">
+                        <div>✓ Alpine.js - Reactive Framework</div>
+                        <div>✓ Anime.js - Animation Library</div>
+                        <div>✓ Lodash - Utility Functions</div>
+                        <div>✓ HTMX - Dynamic HTML</div>
+                        <div>✓ Pyodide - Python Runtime</div>
+                        <div>✓ NumPy - Scientific Computing</div>
+                    </div>
+                </div>
+
+                <div class="version-info">
+                    <h4 style="color: var(--accent-purple); margin-bottom: 15px;">🎨 Features</h4>
+                    <div style="font-size: 13px; line-height: 1.6;">
+                        • Glass morphism design with smooth animations<br>
+                        • Drag and drop window management<br>
+                        • Integrated Python Lab with scientific libraries<br>
+                        • Modern web technologies integration<br>
+                        • Responsive and optimized performance<br>
+                        • Custom settings and personalization
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings" class="window">
+        <div class="window-header">
+            <span>Settings</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('settings')">_</span>
+                <span class="close" onclick="closeWindow('settings')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <div class="settings">
+                <h2>🎨 System Settings</h2>
+                
+                <div class="settings-section">
+                    <h3>🌈 Theme Selection</h3>
+                    <label for="themeSelect">Choose your preferred theme:</label>
+                    <select id="themeSelect" onchange="changeTheme(this.value)">
+                        <option value="default">Light Cyan (Default)</option>
+                        <option value="dark">Dark Blue</option>
+                        <option value="crystal">Crystal Dark</option>
+                        <option value="blue">Ocean Blue</option>
+                        <option value="purple">Deep Purple</option>
+                        <option value="green">Forest Green</option>
+                        <option value="sunset">Sunset Orange</option>
+                        <option value="cyber">Cyber Matrix</option>
+                        <option value="royal">Royal Purple</option>
+                    </select>
+                    
+                    <div class="theme-preview" style="grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));">
+                        <div class="theme-option theme-default" onclick="selectTheme('default')">
+                            <div>Light</div>
+                        </div>
+                        <div class="theme-option theme-dark" onclick="selectTheme('dark')">
+                            <div>Dark</div>
+                        </div>
+                        <div class="theme-option theme-crystal" onclick="selectTheme('crystal')">
+                            <div>Crystal</div>
+                        </div>
+                        <div class="theme-option theme-blue" onclick="selectTheme('blue')">
+                            <div>Ocean</div>
+                        </div>
+                        <div class="theme-option theme-purple" onclick="selectTheme('purple')">
+                            <div>Purple</div>
+                        </div>
+                        <div class="theme-option theme-green" onclick="selectTheme('green')">
+                            <div>Forest</div>
+                        </div>
+                        <div class="theme-option theme-sunset" onclick="selectTheme('sunset')">
+                            <div>Sunset</div>
+                        </div>
+                        <div class="theme-option theme-cyber" onclick="selectTheme('cyber')">
+                            <div>Cyber</div>
+                        </div>
+                        <div class="theme-option theme-royal" onclick="selectTheme('royal')">
+                            <div>Royal</div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="settings-section">
+                    <h3>🖼️ Background Customization</h3>
+                    <label for="bgColor">Custom Background Color:</label>
+                    <input type="color" id="bgColor" onchange="changeBackground(this.value)" />
+                    
+                    <label for="bgUpload">Upload Background Image:</label>
+                    <input type="file" id="bgUpload" accept="image/*" onchange="uploadBackground(event)" />
+                </div>
+
+                <div class="settings-section">
+                    <h3>🪟 Window Appearance</h3>
+                    <label for="outlineColor">Window Border Color:</label>
+                    <input type="color" id="outlineColor" onchange="changeOutlineColor(this.value)" />
+                </div>
+
+                <button onclick="saveSettings()">💾 Save All Settings</button>
+                
+                <div class="version-info">
+                    <strong>4ndyOS VER 4.0.0 Core</strong><br>
+                    ✨ Modern Libraries: Alpine.js, Anime.js, Lodash, HTMX<br>
+                    🐍 Python: Pyodide with NumPy, Matplotlib<br>
+                    🎨 Enhanced UI: Glass morphism, smooth animations<br>
+                    ⚡ Performance: Optimized loading and responsiveness
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Manager Window -->
+    <div id="taskManager" class="window" style="width: 700px; height: 500px;">
+        <div class="window-header">
+            <span>⚡ Task Manager</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('taskManager')">_</span>
+                <span class="close" onclick="closeWindow('taskManager')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <div class="enhanced-features">
+                <h3>🖥️ System Performance</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 20px;">
+                    <div class="version-info" style="margin: 0;">
+                        <strong>CPU Usage</strong><br>
+                        <div id="cpu-usage" style="font-size: 24px; color: var(--accent-blue);">15%</div>
+                    </div>
+                    <div class="version-info" style="margin: 0;">
+                        <strong>Memory</strong><br>
+                        <div id="memory-usage" style="font-size: 24px; color: var(--accent-green);">2.1 GB</div>
+                    </div>
+                    <div class="version-info" style="margin: 0;">
+                        <strong>Open Apps</strong><br>
+                        <div id="open-apps-count" style="font-size: 24px; color: var(--accent-purple);">0</div>
+                    </div>
+                </div>
+                
+                <h4>Running Applications</h4>
+                <div id="running-apps" style="background: var(--glass-bg); border-radius: 8px; padding: 15px; max-height: 200px; overflow-y: auto;">
+                    <div style="color: var(--text-secondary);">No applications running</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Text Editor Window -->
+    <div id="textEditor" class="window" style="width: 800px; height: 600px;">
+        <div class="window-header">
+            <span>📄 Text Editor</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('textEditor')">_</span>
+                <span class="close" onclick="closeWindow('textEditor')">X</span>
+            </span>
+        </div>
+        <div class="window-body" style="padding: 0; background: var(--bg-secondary);">
+            <div style="padding: 20px;">
+                <div style="margin-bottom: 15px; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="saveText()">💾 Save</button>
+                    <button class="btn btn-secondary" onclick="clearText()">🗑️ Clear</button>
+                    <button class="btn btn-secondary" onclick="loadSample()">📝 Load Sample</button>
+                </div>
+                <textarea id="text-content" placeholder="Start typing your text here..." 
+                         style="width: 100%; height: 400px; background: var(--bg-accent); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 8px; padding: 15px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; resize: vertical;"></textarea>
+                <div style="margin-top: 10px; font-size: 12px; color: var(--text-secondary);">
+                    Characters: <span id="char-count">0</span> | Words: <span id="word-count">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    
+
+    <!-- Image Viewer Window -->
+    <div id="imageViewer" class="window" style="width: 700px; height: 600px;">
+        <div class="window-header">
+            <span>🖼️ Image Viewer</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('imageViewer')">_</span>
+                <span class="close" onclick="closeWindow('imageViewer')">X</span>
+            </span>
+        </div>
+        <div class="window-body" style="padding: 0; background: var(--bg-secondary);">
+            <div style="padding: 20px;">
+                <div style="margin-bottom: 15px;">
+                    <input type="file" id="image-upload" accept="image/*" onchange="loadImage(event)" 
+                           style="background: var(--glass-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 6px; padding: 8px; width: 100%;">
+                </div>
+                <div id="image-container" style="text-align: center; background: var(--glass-bg); border-radius: 8px; padding: 20px; min-height: 400px; display: flex; align-items: center; justify-content: center;">
+                    <div style="color: var(--text-secondary);">
+                        📷 Select an image file to view
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shutdownModal" class="modal">
+        <div class="modal-content">
+            <h3>Shut Down 4ndyOS</h3>
+            <p>What would you like to do?</p>
+            <button class="modal-button" onclick="turnOff()">Shut Down</button>
+            <button class="modal-button" onclick="restart()">Restart</button>
+            <button class="modal-button" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

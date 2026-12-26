@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clicker Game - DeepBlueOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-purple-100 h-screen overflow-hidden">
+    <div class="h-full flex">
+        <!-- Sidebar -->
+        <div class="w-80 bg-white bg-opacity-90 backdrop-blur-sm border-r border-gray-200 flex flex-col">
+            <!-- Header -->
+            <div class="p-6 bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                <h1 class="text-2xl font-bold">⚡ Power Clicker</h1>
+                <p class="text-blue-100 text-sm">Click your way to infinity!</p>
+            </div>
+            
+            <!-- Stats -->
+            <div class="p-4 bg-gray-50 border-b border-gray-200">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-blue-600" id="total-clicks">0</p>
+                        <p class="text-xs text-gray-600">Total Clicks</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-purple-600" id="clicks-per-second">0</p>
+                        <p class="text-xs text-gray-600">Per Second</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upgrades -->
+            <div class="flex-1 overflow-y-auto p-4">
+                <h3 class="font-semibold text-gray-800 mb-3">Upgrades</h3>
+                <div id="upgrades-container" class="space-y-3">
+                    <!-- Upgrades will be dynamically generated -->
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="p-4 border-t border-gray-200">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-semibold text-gray-800">Achievements</h3>
+                    <span id="achievement-count" class="text-sm text-gray-600">0/10</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div id="achievement-progress" class="progress-bar bg-gradient-to-r from-yellow-400 to-orange-500 h-2 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Game Area -->
+        <div class="flex-1 flex flex-col items-center justify-center relative">
+            <!-- Score Display -->
+            <div class="text-center mb-8">
+                <h2 class="text-6xl font-black text-gray-800 mb-2" id="score-display">0</h2>
+                <p class="text-xl text-gray-600">Energy Points</p>
+                <div class="mt-4">
+                    <p class="text-lg text-gray-700">Level <span id="level-display" class="font-bold text-blue-600">1</span></p>
+                    <div class="w-64 bg-gray-200 rounded-full h-3 mt-2 mx-auto">
+                        <div id="level-progress" class="progress-bar bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-1"><span id="level-current">0</span> / <span id="level-target">100</span></p>
+                </div>
+            </div>
+            
+            <!-- Click Button -->
+            <div class="relative">
+                <button id="click-button" class="click-button w-48 h-48 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full shadow-2xl flex items-center justify-center text-6xl transition-all duration-200 transform hover:scale-105">
+                    ⚡
+                </button>
+                <div id="floating-numbers" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+            
+            <!-- Power-ups -->
+            <div class="mt-8 flex space-x-4" id="powerups-container">
+                <!-- Power-ups will be dynamically generated -->
+            </div>
+            
+            <!-- Multiplier Display -->
+            <div class="mt-6 text-center">
+                <p class="text-lg text-gray-700">Click Power: <span id="click-power" class="font-bold text-green-600">1</span></p>
+                <p class="text-sm text-gray-500">Auto-clickers: <span id="auto-clickers" class="font-medium">0</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Achievement Popup -->
+    <div id="achievement-popup" class="hidden fixed top-4 right-4 bg-yellow-400 text-black p-4 rounded-lg shadow-lg z-50">
+        <div class="flex items-center">
+            <span class="text-2xl mr-2">🏆</span>
+            <div>
+                <p class="font-bold">Achievement Unlocked!</p>
+                <p id="achievement-text" class="text-sm"></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 w-96">
+            <h3 class="text-lg font-semibold mb-4">Game Settings</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="sound-effects" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" checked>
+                        <span class="ml-2 text-sm text-gray-700">Sound Effects</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" id="auto-save" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" checked>
+                        <span class="ml-2 text-sm text-gray-700">Auto Save</span>
+                    </label>
+                </div>
+                <div>
+                    <button id="reset-game" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-lg transition-colors">
+                        Reset Game
+                    </button>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 mt-6">
+                <button id="settings-close" class="px-4 py-2 text-gray-600 hover:text-gray-800">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Button -->
+    <button id="settings-btn" class="fixed top-4 right-4 bg-white bg-opacity-90 backdrop-blur-sm p-2 rounded-lg shadow-lg hover:bg-opacity-100 transition-all">
+        <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
+        </svg>
+    </button>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

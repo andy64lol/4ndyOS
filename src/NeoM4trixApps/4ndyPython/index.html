@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyPython Editor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.11.0/brython.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/brython/3.11.0/brython_stdlib.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/theme/monokai.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="brython()">
+    <div class="container">
+        <h1>4ndyPython Editor</h1>
+        <div class="editor-container">
+            <textarea id="pythonCode" placeholder="Write your Python code here...">print("Hello world!")</textarea>
+        </div>
+        <div class="button-container">
+            <button id="runButton" onclick="runPython()">Run Python</button>
+        </div>
+        <h2>Output:</h2>
+        <div class="output-container" id="output"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.2/mode/python/python.min.js"></script>
+    
+    <script src="main.js"></script>
+</body>
+</html>

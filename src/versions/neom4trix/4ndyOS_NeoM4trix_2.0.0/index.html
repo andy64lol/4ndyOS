@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyOS NeoM4trix v2.0</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="terminal">
+        <div class="title-bar">
+            <div class="buttons">
+                <div class="button close" onclick="processCommand('shutdown')"></div>
+                <div class="button minimize" onclick="processCommand('minimize')"></div>
+                <div class="button maximize" onclick="processCommand('maximize')"></div>
+            </div>
+            <div class="window-title">4ndyOS NeoM4trix Terminal</div>
+        </div>
+        <div class="content">
+            <div id="output"></div>
+            <div class="input-line">
+                <span class="prompt">></span>
+                <input type="text" id="command-input" autofocus>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="main.js"></script>
+</body>
+</html>

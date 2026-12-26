@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+    :root {
+      --hacker-green: #0f0;
+      --dark-green: #002200;
+      --light-green: #00cc00;
+      --terminal-bg: #000;
+    }
+
+    body {
+      background-color: var(--terminal-bg);
+      color: var(--hacker-green);
+      font-family: 'VT323', monospace;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .left-panel, .right-panel {
+      border: 3px solid var(--hacker-green);
+      border-radius: 10px;
+      background: var(--terminal-bg);
+      box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-panel {
+      flex: 2;
+      margin-right: 20px;
+    }
+
+    .right-panel {
+      flex: 1;
+    }
+
+    .panel-header {
+      background: linear-gradient(90deg, var(--terminal-bg), var(--dark-green), var(--terminal-bg));
+      color: var(--hacker-green);
+      padding: 10px;
+      font-size: 1.5em;
+      border-bottom: 2px solid var(--hacker-green);
+      text-shadow: 0 0 10px var(--hacker-green);
+      text-align: center;
+    }
+
+    .terminal {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: rgba(0, 0, 0, 0.9);
+      background-image: 
+        linear-gradient(transparent 95%, rgba(0, 255, 0, 0.1) 95%),
+        linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px);
+      background-size: 100% 20px, 10px 100%;
+    }
+
+    .input-line {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      background-color: var(--dark-green);
+      border-top: 2px solid var(--hacker-green);
+    }
+
+    .user-label {
+      color: var(--hacker-green);
+      margin-right: 10px;
+      text-shadow: 0 0 8px var(--hacker-green);
+    }
+
+    .input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--hacker-green);
+      font-family: 'VT323', monospace;
+      font-size: 1.5em;
+      outline: none;
+      padding: 10px;
+    }
+
+    .output-line {
+      white-space: pre-wrap;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+
+    .system-msg { color: var(--hacker-green); }
+    .success-msg { color: var(--light-green); }
+    .error-msg { color: #ff4444; }
+    .warning-msg { color: #ffff44; }
+
+    .status-panel {
+      padding: 15px;
+      border: 2px solid var(--hacker-green);
+      border-radius: 5px;
+      background: var(--dark-green);
+      margin: 10px;
+    }
+
+    .status-panel h3 {
+      color: var(--hacker-green);
+      text-shadow: 0 0 8px var(--hacker-green);
+      margin: 0 0 10px 0;
+    }
+
+    .status-item {
+      margin: 5px 0;
+    }
+
+    .status-bar {
+      height: 10px;
+      background: var(--terminal-bg);
+      border: 1px solid var(--hacker-green);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .status-bar-fill {
+      height: 100%;
+      background: var(--hacker-green);
+      width: 50%;
+    }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24 Card Game</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="start-screen">
+        <h1>Welcome to Make 24</h1>
+        <button class="button" onclick="startGame()">Start Game</button>
+        <p>High Score: <span id="high-score">0</span></p>
+    </div>
+    
+    <div id="game-screen">
+        <h1>Make 24</h1>
+        <div id="cards"></div>
+        <br>
+        <div id="operator-buttons">
+            <button class="button" onclick="performOperation('+')">+</button>
+            <button class="button" onclick="performOperation('-')">-</button>
+            <button class="button" onclick="performOperation('*')">*</button>
+            <button class="button" onclick="performOperation('/')">/</button>
+            <button class="button" onclick="performOperation('ʌ')">ʌ</button> 
+            <button class="button" onclick="performOperation('√')">√</button> 
+        </div>
+        <br>
+        <button class="button" onclick="resetSelection()">Unselect Cards</button>
+        <button class="button" onclick="changeCards()">Change Cards (-5 Points)</button>
+        <button class="button" onclick="goBackToMenu()">Go Back to Menu</button>
+        <div id="result"></div>
+        <p>Points: <span id="points">0</span></p>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

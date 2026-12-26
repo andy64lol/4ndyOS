@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>4ndyOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Iceland&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="desktop">
+        <div class="icon" onclick="openWindow('app2')">
+            <img src="../../../assets/icons/search.png" alt="360 Search" />
+            <p>360 Search</p>
+        </div>
+        <div class="icon" onclick="openWindow('app3')">
+            <img src="../../../assets/icons/bilibili.png" alt="Bilibili" />
+            <p>Bilibili</p>
+        </div>
+        <div class="icon" onclick="openWindow('app8')">
+            <img src="https://play-lh.googleusercontent.com/i_lfkfxkGt_v47PUT195nWFcMQEhH0KEGki-oIs4B50n78ILEuYt5mHySwZTEyOe1A" alt="QQ Mail" />
+            <p>QQ Mail</p>
+        </div>
+        <div class="icon" onclick="openWindow('terminal')">
+            <img src="../../../assets/icons/terminal.png" alt="Terminal" />
+            <p>Terminal</p>
+        </div>
+        <div class="icon" onclick="openWindow('calculator')">
+            <img src="../../../assets/icons/calculator.png" alt="Calculator" />
+            <p>Calculator</p>
+        </div>
+        <div class="icon" onclick="openWindow('clicker')">
+            <img src="../../../assets/icons/clicker.png" alt="Clicker" />
+            <p>Clicker</p>
+        </div>
+        <div class="icon" onclick="openWindow('files')">
+            <img src="../../../assets/icons/files.png" alt="Files" />
+            <p>Files</p>
+        </div>
+        <div class="icon" onclick="openWindow('notes')">
+            <img src="../../../assets/icons/notes.png" alt="Notes" />
+            <p>Notes</p>
+        </div>
+        <div class="icon" onclick="openWindow('settings')">
+            <img src="../../../assets/icons/settings.png" alt="Settings" />
+            <p>Settings</p>
+        </div>
+        <div class="icon" onclick="openWindow('andyDraw')">
+            <img src="../../../assets/icons/draw.png" alt="4ndyDraw" />
+            <p>4ndyDraw</p>
+        </div>
+        <div class="icon" onclick="openWindow('pythonConsole')">
+            <img src="../../../assets/icons/Python.svg" alt="Python Console" />
+            <p>Python Console</p>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <div class="start-menu-icon" onclick="toggleStartMenu()">4</div>
+        <div class="open-apps" id="openApps"></div>
+        <div id="clock"></div>
+    </div>
+
+    <div class="start-menu" id="startMenu">
+        <div class="app-item" onclick="openWindow('app2')">360 Search</div>
+        <div class="app-item" onclick="openWindow('app3')">Bilibili</div>
+        <div class="app-item" onclick="openWindow('app8')">QQ Mail</div>
+        <div class="app-item" onclick="openWindow('terminal')">Terminal</div>
+        <div class="app-item" onclick="openWindow('calculator')">Calculator</div>
+        <div class="app-item" onclick="openWindow('clicker')">Clicker</div>
+        <div class="app-item" onclick="openWindow('files')">Files</div>
+        <div class="app-item" onclick="openWindow('notes')">Notes</div>
+        <div class="app-item" onclick="openWindow('andyDraw')">4ndyDraw</div>
+        <div class="app-item" onclick="openWindow('pythonConsole')">Python Console</div>
+        <div class="app-item" onclick="openWindow('settings')">Settings</div>
+        <div class="shutdown-button" onclick="showShutdownMenu()">Turn Off</div>
+    </div>
+
+    <div id="app2" class="window">
+        <div class="window-header">
+            <span>360 Search</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('app2')">_</span>
+                <span class="close" onclick="closeWindow('app2')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="https://m.so.com/" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="app3" class="window">
+        <div class="window-header">
+            <span>Bilibili</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('app3')">_</span>
+                <span class="close" onclick="closeWindow('app3')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="https://www.bilibili.com" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="app8" class="window">
+        <div class="window-header">
+            <span>QQ Mail</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('app8')">_</span>
+                <span class="close" onclick="closeWindow('app8')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="https://mail.qq.com" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="terminal" class="window">
+        <div class="window-header">
+            <span>Terminal</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('terminal')">_</span>
+                <span class="close" onclick="closeWindow('terminal')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/4ndyTerminal/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="calculator" class="window">
+        <div class="window-header">
+            <span>Calculator</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('calculator')">_</span>
+                <span class="close" onclick="closeWindow('calculator')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/calculator/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="clicker" class="window">
+        <div class="window-header">
+            <span>Clicker</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('clicker')">_</span>
+                <span class="close" onclick="closeWindow('clicker')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/clicker/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="files" class="window">
+        <div class="window-header">
+            <span>Files</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('files')">_</span>
+                <span class="close" onclick="closeWindow('files')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/files/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="notes" class="window">
+        <div class="window-header">
+            <span>Notes</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('notes')">_</span>
+                <span class="close" onclick="closeWindow('notes')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/notes/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="andyDraw" class="window">
+        <div class="window-header">
+            <span>4ndyDraw</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('andyDraw')">_</span>
+                <span class="close" onclick="closeWindow('andyDraw')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/draw/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="settings" class="window">
+        <div class="window-header">
+            <span>Settings</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('settings')">_</span>
+                <span class="close" onclick="closeWindow('settings')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <div class="settings">
+                <h2>Settings</h2>
+                <div>
+                    <h3>Background</h3>
+                    <label for="bgColor">Change Background Color:</label>
+                    <input type="color" id="bgColor" onchange="changeBackground(this.value)" />
+                    <label for="bgUpload">Upload Background Image:</label>
+                    <input type="file" id="bgUpload" accept="image/*" onchange="uploadBackground(event)" />
+                </div>
+                <div>
+                    <h3>Window Settings</h3>
+                    <label for="outlineColor">Outline Color:</label>
+                    <input type="color" id="outlineColor" onchange="changeOutlineColor(this.value)" />
+                </div>
+                <div>
+                    <h3>Screen Settings</h3>
+                    <label for="screenResolution">Screen Resolution:</label>
+                    <input
+                        type="text"
+                        id="screenResolution"
+                        placeholder="e.g., 1920x1080"
+                        onchange="changeScreenResolution(this.value)"
+                    />
+                </div>
+                <button onclick="saveSettings()">Save Changes</button>
+                <div class="version-info">Version: 4ndyOS_VER_3.0.0_core</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pythonConsole" class="window">
+        <div class="window-header">
+            <span>4ndyPython</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('pythonConsole')">_</span>
+                <span class="close" onclick="closeWindow('pythonConsole')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../apps/4ndyPython/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="shutdownModal" class="modal">
+        <div class="modal-content">
+            <h3>Shut Down</h3>
+            <p>What would you like to do?</p>
+            <button class="modal-button" onclick="turnOff()">Shut Down</button>
+            <button class="modal-button" onclick="restart()">Restart</button>
+            <button class="modal-button" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>
+    <!--upcoming apps-->
+    
+    <div id="pixelArt" class="window">
+        <div class="window-header">
+            <span>4ndyPixelArt</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('pixelArt')">_</span>
+                <span class="close" onclick="closeWindow('pixelArt')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../NeoM4trixApps/4ndyPixelArt/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="minecraft" class="window">
+        <div class="window-header">
+            <span>Paper Minecraft</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('minecraft')">_</span>
+                <span class="close" onclick="closeWindow('minecraft')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../NeoM4trixApps/Paper Minecraft /index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+
+    <div id="game24" class="window">
+        <div class="window-header">
+            <span>24 game</span>
+            <span>
+                <span class="minimize" onclick="minimizeWindow('game24')">_</span>
+                <span class="close" onclick="closeWindow('game24')">X</span>
+            </span>
+        </div>
+        <div class="window-body">
+            <iframe src="../NeoM4trixApps/24game/index.html" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+    </div>
+    
+    
+    <script src="main.js"></script>
+</body>
+</html>

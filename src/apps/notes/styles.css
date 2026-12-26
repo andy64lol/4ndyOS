@@ -1,0 +1,19 @@
+body { font-family: 'Inter', sans-serif; }
+        .note-item:hover { background-color: rgba(59, 130, 246, 0.1); }
+        .note-content { resize: none; }
+        .markdown-preview {
+            line-height: 1.6;
+        }
+        .markdown-preview h1 { font-size: 2em; font-weight: bold; margin: 0.5em 0; }
+        .markdown-preview h2 { font-size: 1.5em; font-weight: bold; margin: 0.5em 0; }
+        .markdown-preview h3 { font-size: 1.25em; font-weight: bold; margin: 0.5em 0; }
+        .markdown-preview p { margin: 0.5em 0; }
+        .markdown-preview ul { margin: 0.5em 0; padding-left: 1.5em; }
+        .markdown-preview ol { margin: 0.5em 0; padding-left: 1.5em; }
+        .markdown-preview li { margin: 0.25em 0; }
+        .markdown-preview code { background: #f3f4f6; padding: 0.125em 0.25em; border-radius: 0.25em; font-family: monospace; }
+        .markdown-preview pre { background: #f3f4f6; padding: 1em; border-radius: 0.5em; overflow-x: auto; }
+        .markdown-preview blockquote { border-left: 4px solid #d1d5db; margin: 0.5em 0; padding-left: 1em; color: #6b7280; }
+        .markdown-preview strong { font-weight: bold; }
+        .markdown-preview em { font-style: italic; }
+        .markdown-preview a { color: #3b82f6; text-decoration: underline; }

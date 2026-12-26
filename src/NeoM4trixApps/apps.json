@@ -2,43 +2,43 @@
     {
         "command": "readme",
         "name": "Readme",
-        "path": "readme.html",
+        "path": "readme/index.html",
         "description": "Readme file"
     },
     {
         "command": "draw",
         "name": "4ndyDraw",
-        "path": "4ndyDraw.html",
+        "path": "4ndyDraw/index.html",
         "description": "Drawing application"
     },
     {
         "command": "calc",
         "name": "Calculator",
-        "path": "calculator.html",
+        "path": "calculator/index.html",
         "description": "calculator application"
     },
     {
         "command": "files",
         "name": "files",
-        "path": "files.html",
+        "path": "files/index.html",
         "description": "files application"
     },
     {
         "command": "notes",
         "name": "notes",
-        "path": "notes.html",
+        "path": "notes/index.html",
         "description": "simple notes application"
     },
     {
         "command": "4py",
         "name": "4ndyPython",
-        "path": "4ndyPython.html",
+        "path": "4ndyPython/index.html",
         "description": "simple Python editor"
     },
     {
         "command": "4js",
         "name": "4ndyJavascript",
-        "path": "4ndyJavascript.html",
+        "path": "4ndyJavascript/index.html",
         "description": "simple javascript editor"
     },
     {
@@ -50,7 +50,7 @@
     {
         "command": "shield",
         "name": "shield.io badge creator",
-        "path": "shield_badge_creator_.html",
+        "path": "shield_badge_creator_/index.html",
         "description": "Basic shield.io badge creator for you"
     },
     {

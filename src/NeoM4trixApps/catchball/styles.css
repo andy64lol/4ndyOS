@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0a0a2a, #1a1a3d);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+  }
+
+  #ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10; /* always on top */
+  }
+
+  #scoreboard {
+    font-size: 20px;
+    background: rgba(0,0,0,0.5);
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  #pauseBtn {
+    font-size: 16px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #FFD700;
+    color: #000;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  #pauseBtn:hover {
+    background: #ffea70;
+  }
+
+  #pausedOverlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: rgba(255, 255, 255, 0.85);
+    pointer-events: none; /* <--- now overlay doesn't block clicks */
+  }
+
+  #gameCanvas {
+    display: block;
+    margin: 0 auto;
+    background: rgba(0,0,0,0.4);
+  }

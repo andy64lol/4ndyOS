@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>4ndyPixelArt</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="tools-panel">
+            <div class="current-color" id="current-color"></div>
+            
+            <div class="color-palette" id="color-palette">
+                <div class="color-swatch" data-color="#000000" style="background: #000000"></div>
+                <div class="color-swatch" data-color="#FFFFFF" style="background: #FFFFFF"></div>
+                <div class="color-swatch" data-color="#FF0000" style="background: #FF0000"></div>
+                <div class="color-swatch" data-color="#00FF00" style="background: #00FF00"></div>
+                <div class="color-swatch" data-color="#0000FF" style="background: #0000FF"></div>
+                <div class="color-swatch" data-color="#FFFF00" style="background: #FFFF00"></div>
+                <div class="color-swatch" data-color="#FF00FF" style="background: #FF00FF"></div>
+                <div class="color-swatch" data-color="#00FFFF" style="background: #00FFFF"></div>
+            </div>
+
+            <input type="color" id="custom-color" value="#000000">
+            
+            <div class="grid-controls">
+                <input type="number" id="grid-width" min="8" max="100" value="20">
+                <input type="number" id="grid-height" min="8" max="100" value="20">
+                <button onclick="createGrid()">Update Grid</button>
+                <button onclick="clearGrid()">Clear Grid</button>
+            </div>
+
+            <button onclick="saveAsPNG()">Export PNG</button>
+            <button onclick="saveAsSVG()">Export SVG</button>
+            <button id="toggle-grid-btn" onclick="toggleGrid()">Toggle Grid</button>
+            <button id="eraser-btn" onclick="activateEraser(event)">Eraser</button>
+            <button id="picker-btn" onclick="activatePicker(event)">Color Picker</button>
+            <button id="brush-btn" class="active" onclick="activateBrush(event)">Brush</button>
+
+            <a id="download-link" hidden></a>
+        </div>
+
+        <div class="grid-container">
+            <div id="grid" class="pixel-grid"></div>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

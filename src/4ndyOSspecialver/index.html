@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyOS</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="binaryCanvas"></canvas>
+    <div id="menu">菜单</div>
+    <div id="menu-panel">
+        <button onclick="showFolder('programming')">编程</button>
+        <button onclick="showFolder('jsScratchExtensions')">.js Scratch Ext</button>
+        <button onclick="showFolder('communication')">通讯</button>
+        <button onclick="showFolder('ai')">AI</button>
+        <button onclick="showFolder('browser')">浏览器</button>
+        <button onclick="showFolder('resources')">资源</button>
+        <button onclick="showFolder('tools')">工具</button>
+        <button onclick="showFolder('../games')">游戏</button>
+        <button onclick="showFolder('media')">媒体</button>
+    </div>
+    <div id="folders">
+        <div class="folder" id="programming">
+            <div class="app" onclick="openApp('https://penguinmod.com/')"><span>P. Mod</span></div>
+            <div class="app" onclick="openApp('https://github.com')"><span>Git</span></div>
+            <div class="app" onclick="openApp('https://codepen.io')"><span>CP</span></div>
+            <div class="app" onclick="openApp('https://replit.com')"><span>RPL</span></div>
+            <div class="app" onclick="openApp('https://scratch.mit.edu')"><span>SCR</span></div>
+            <div class="app" onclick="openApp('https://turbowarp.org')"><span>TW</span></div>
+            <div class="app" onclick="openApp('https://www.codecademy.com')"><span>CC</span></div>
+            <div class="app" onclick="openApp('https://www.freecodecamp.org')"><span>FC</span></div>
+        </div>
+        <div class="folder" id="jsScratchExtensions">
+            <div class="app" onclick="openApp('https://plugin-warp.github.io/PluginWarp/')"><span>PW</span></div>
+            <div class="app" onclick="openApp('https://extensions.turbowarp.org')"><span>TW Ext</span></div>
+            <div class="app" onclick="openApp('https://extensions.penguinmod.com')"><span>PM Ext</span></div>
+            <div class="app" onclick="openApp('https://sharkpools-extensions.vercel.app')"><span>Shk</span></div>
+            <div class="app" onclick="openApp('https://extensions.mistium.com')"><span>Mst</span></div>
+        </div>
+        <div class="folder" id="communication">
+            <div class="app" onclick="openApp('https://discord.com')"><span>DC</span></div>
+            <div class="app" onclick="openApp('https://signal.org')"><span>SG</span></div>
+            <div class="app" onclick="openApp('https://telegram.org')"><span>TG</span></div>
+            <div class="app" onclick="openApp('https://slack.com')"><span>SLK</span></div>
+            <div class="app" onclick="openApp('https://zoom.us')"><span>ZM</span></div>
+            <div class="app" onclick="openApp('https://www.microsoft.com/en-us/microsoft-teams/group-chat-software')"><<span>TM</span></div>
+        </div>
+        <div class="folder" id="ai">
+            <div class="app" onclick="openApp('https://openai.com')"><span>AI</span></div>
+            <div class="app" onclick="openApp('https://www.ibm.com/watson')"><span>WAT</span></div>
+            <div class="app" onclick="openApp('https://www.google.com/ai')"><span>G AI</span></div>
+            <div class="app" onclick="openApp('https://www.microsoft.com/en-us/ai')"><span>MS AI</span></div>
+        </div>
+        <div class="folder" id="browser">
+            <div class="app" onclick="openApp('https://andy64lol.github.io/andysearch.github.io/')"><span>AS</span></div>
+            <div class="app" onclick="openApp('https://www.google.com')"><span>GGL</span></div>
+            <div class="app" onclick="openApp('https://www.bing.com')"><span>BING</span></div>
+            <div class="app" onclick="openApp('https://www.duckduckgo.com')"><span>DDG</span></div>
+            <div class="app" onclick="openApp('https://www.yahoo.com')"><span>YAH</span></div>
+            <div class="app" onclick="openApp('https://www.ask.com')"><span>ASK</span></div>
+        </div>
+        <div class="folder" id="resources">
+            <div class="app" onclick="openApp('https://www.addictivetips.com')"><span>AT</span></div>
+            <div class="app" onclick="openApp('https://www.thewindowsclub.com')"><span>TWC</span></div>
+            <div class="app" onclick="openApp('https://www.techradar.com')"><span>TR</span></div>
+            <div class="app" onclick="openApp('https://www.howtogeek.com')"><span>HTG</span></div>
+        </div>
+        <div class="folder" id="tools">
+            <div class="app" onclick="openApp('https://www.grammarly.com')"><span>GML</span></div>
+            <div class="app" onclick="openApp('https://www.canva.com')"><span>CNV</span></div>
+            <div class="app" onclick="openApp('https://www.figma.com')"><span>FIG</span></div>
+            <div class="app" onclick="openApp('https://www.trello.com')"><span>TRL</span></div>
+        </div>
+        <div class="folder" id="../games">
+            <div class="app" onclick="openApp('https://www.miniclip.com')"><span>MC</span></div>
+            <div class="app" onclick="openApp('https://www.kongregate.com')"><span>KG</span></div>
+            <div class="app" onclick="openApp('https://www.pogo.com')"><span>PG</span></div>
+            <div class="app" onclick="openApp('https://www.newgrounds.com')"><span>NG</span></div>
+        </div>
+        <div class="folder" id="media">
+            <div class="app" onclick="openApp('https://www.youtube.com')"><span>YT</span></div>
+            <div class="app" onclick="openApp('https://www.spotify.com')"><span>SP</span></div>
+            <div class="app" onclick="openApp('https://www.soundcloud.com')"><span>SC</span></div>
+            <div class="app" onclick="openApp('https://www.netflix.com')"><span>NFLX</span></div>
+        </div>
+    </div>
+    <div id="ai-input">
+        <input type="text" id="userQuestion" placeholder="Ask me anything..." />
+        <button id="askButton">Ask</button>
+    </div>
+    <div id="taskbar">
+        <div class="app" onclick="showFolder('programming')"><span>编程</span></div>
+        <div class="app" onclick="showFolder('jsScratchExtensions')"><span>.js Ext</span></div>
+        <div class="app" onclick="showFolder('communication')"><span>通讯</span></div>
+        <div class="app" onclick="showFolder ('ai')"><span>AI</span></div>
+        <div class="app" onclick="showFolder('browser')"><span>浏览器</span></div>
+        <div class="app" onclick="showFolder('resources')"><span>资源</span></div>
+        <div class="app" onclick="showFolder('tools')"><span>工具</span></div>
+        <div class="app" onclick="showFolder('../games')"><span>游戏</span></div>
+        <div class="app" onclick="showFolder('media')"><span>媒体</span></div>
+    </div>
+    <div id="message"></div>
+    <div id="footer">© 2023 4ndyOS. All rights reserved.</div>
+    
+    <script src="main.js"></script>
+</body>
+</html>

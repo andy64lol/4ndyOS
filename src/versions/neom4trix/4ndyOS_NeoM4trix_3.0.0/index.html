@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4ndyOS NeoM4trix v3.0.0</title>
+
+    <!-- CDN Libraries -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-green">
+    <!-- Matrix Background Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Background Upload -->
+    <input type="file" id="background-upload" accept="image/*" style="display: none;">
+
+    <!-- Terminal Taskbar -->
+    <div class="terminal-taskbar" id="terminal-taskbar">
+        <div class="terminal-counter" id="terminal-counter">Terminals: 0/10</div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" x-data="statusData()">
+        <div class="status-left">
+            <span class="status-indicator">NeoM4trix v3.0.0</span>
+            <span class="status-time" x-text="currentTime"></span>
+            <span class="status-location" x-text="location"></span>
+            <span class="status-system" x-text="'CPU: ' + cpuUsage + '%'"></span>
+        </div>
+        <div class="status-right">
+            <span class="status-indicator" x-text="'Bundle: ' + currentBundle"></span>
+            <span class="status-indicator" x-text="'Online'"></span>
+            <span class="status-indicator" x-text="'Apps: ' + activeApps"></span>
+        </div>
+    </div>
+
+    <!-- Terminal Window -->
+    <div class="terminal" id="terminal">
+        <div class="title-bar">
+            <div class="buttons">
+                <div class="button close" onclick="confirmCloseTerminal()"></div>
+                <div class="button minimize" onclick="minimizeTerminal()"></div>
+                <div class="button maximize" onclick="maximizeTerminal()"></div>
+            </div>
+            <div class="window-title">NeoM4trix Terminal v3.0.0 - Matrix System</div>
+        </div>
+        <div class="content">
+            <div class="terminal-output" id="output"></div>
+            <div class="input-line">
+                <span class="prompt" id="prompt">tester@user:~$</span>
+                <input type="text" class="command-input" autocomplete="off" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shutdown Screen -->
+    <div class="shutdown-screen" id="shutdown-screen">
+        <div>
+            <h2>System Shutdown</h2>
+            <p>Disconnecting from the Matrix...</p>
+        </div>
+    </div>
+
+    
+    <script src="main.js"></script>
+</body>
+</html>

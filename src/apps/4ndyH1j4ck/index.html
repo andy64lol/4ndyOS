@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4NDY-H1J4CK v2.0</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 style="text-align: center; border-bottom: 3px solid #0f0; padding-bottom: 1rem;">
+        [4NDY-H1J4CK v2.0]
+    </h1>
+    <div style="text-align: center">
+        <input class="input-field" type="text" id="serverIp" placeholder="TARGET IP">
+        <input class="input-field" type="text" id="serverPort" placeholder="PORT">
+        <button class="cyber-button" onclick="startHijack()">INITIATE BREACH</button>
+    </div>
+    <div id="attackOptions" class="hidden" style="text-align: center; margin: 2rem 0">
+        <button class="cyber-button" onclick="mitmAttack()">MITM EXPLOIT</button>
+        <button class="cyber-button" onclick="dnsSpoof()">DNS SPOOFING</button>
+        <button class="cyber-button" onclick="ransomwareDeploy()">CRYPTOLOCKER DEPLOY</button>
+        <button class="cyber-button" onclick="zeroDayExploit()">ZERO-DAY EXPLOIT</button>
+        <button class="cyber-button" onclick="phishingCampaign()">PHISHING BLAST</button>
+        <button class="cyber-button" onclick="botnetActivate()">BOTNET ACTIVATION</button>
+        <button class="cyber-button" onclick="sslStrip()">SSL STRIPPING</button>
+        <button class="cyber-button" onclick="bruteForce()">BRUTE FORCE</button>
+        <button class="cyber-button" onclick="credHarvest()">CREDENTIAL HARVEST</button>
+        <button class="cyber-button" onclick="iotCompromise()">IOT BREACH</button>
+        <button class="cyber-button" onclick="endHijack()">END HIJACKING</button>
+    </div>
+    <div id="terminal"></div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
