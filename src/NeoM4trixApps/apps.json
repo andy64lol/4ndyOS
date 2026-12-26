@@ -42,21 +42,9 @@
         "description": "simple javascript editor"
     },
     {
-        "command": "n3ko",
-        "name": "N3ko Chatbot",
-        "path": "https://andy64lol.github.io/N3koChat/index.html",
-        "description": "N3koChat, basic chatbot, yet to be tested..."
-    },
-    {
         "command": "shield",
         "name": "shield.io badge creator",
         "path": "shield_badge_creator_/index.html",
         "description": "Basic shield.io badge creator for you"
-    },
-    {
-        "command": "chat",
-        "name": "Our Legacy Chat",
-        "path": "https://andy64lol.github.io/Our_Legacy/chat.html",
-        "description": "A chat"
     }
 ]
