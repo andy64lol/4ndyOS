@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoM4trix 4.0.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-a"></div>
+    <div class="bg-glow bg-glow-b"></div>
+
+    <div class="desktop" id="desktop">
+        <header class="bar">
+            <div class="bar-left">
+                <button class="brand" id="launcherBtn" title="Open launcher (Super)">󰣇 NeoM4trix</button>
+                <div class="workspaces" id="workspaces"></div>
+                <div class="active-window" id="activeWindowLabel">Desktop</div>
+            </div>
+            <div class="bar-center">
+                <div class="bar-pill" id="modePill">TILED</div>
+            </div>
+            <div class="bar-right">
+                <div class="stat" id="cpuStat">CPU 0%</div>
+                <div class="stat" id="memStat">MEM 0%</div>
+                <div class="stat" id="netStat">NET online</div>
+                <div class="clock" id="clock"></div>
+                <button class="bar-action" id="quickSettingsBtn" title="Quick settings">⚙</button>
+            </div>
+        </header>
+
+        <main class="workspace-area">
+            <div class="tiling-root" id="tilingRoot">
+                <!-- windows injected here -->
+            </div>
+
+            <div class="empty-hint" id="emptyHint">
+                <div class="empty-title">NeoM4trix 4.0.0</div>
+                <div class="empty-sub">Hypr-style tiled workspace</div>
+                <div class="empty-keys">
+                    <span><kbd>Alt</kbd>+<kbd>Enter</kbd> terminal</span>
+                    <span><kbd>Alt</kbd>+<kbd>Space</kbd> launcher</span>
+                    <span><kbd>Alt</kbd>+<kbd>Q</kbd> close</span>
+                    <span><kbd>Alt</kbd>+<kbd>1..4</kbd> workspaces</span>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-dock">
+            <div class="dock-left" id="dockApps"></div>
+            <div class="dock-right">
+                <span id="windowCount">0 windows</span>
+                <span class="sep">•</span>
+                <span id="layoutName">master</span>
+            </div>
+        </footer>
+    </div>
+
+    <div class="overlay" id="launcherOverlay" aria-hidden="true">
+        <div class="launcher">
+            <div class="launcher-head">
+                <div>
+                    <div class="launcher-title">Launch</div>
+                    <div class="launcher-sub">Apps, commands, and workspaces</div>
+                </div>
+                <button class="icon-btn" id="closeLauncherBtn">✕</button>
+            </div>
+            <input id="launcherInput" class="launcher-input" type="text" placeholder="Search apps or type a command..." autocomplete="off" />
+            <div class="launcher-results" id="launcherResults"></div>
+            <div class="launcher-foot">
+                <span><kbd>Enter</kbd> run</span>
+                <span><kbd>Esc</kbd> close</span>
+                <span><kbd>Tab</kbd> switch section</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="settingsOverlay" aria-hidden="true">
+        <div class="panel">
+            <div class="launcher-head">
+                <div>
+                    <div class="launcher-title">Quick Settings</div>
+                    <div class="launcher-sub">NeoM4trix 4.0.0</div>
+                </div>
+                <button class="icon-btn" id="closeSettingsBtn">✕</button>
+            </div>
+            <div class="settings-grid">
+                <label class="setting">
+                    <span>Theme</span>
+                    <select id="themeSelect">
+                        <option value="aurora">Aurora</option>
+                        <option value="matrix">Matrix</option>
+                        <option value="sunset">Sunset</option>
+                        <option value="frost">Frost</option>
+                    </select>
+                </label>
+                <label class="setting">
+                    <span>Layout</span>
+                    <select id="layoutSelect">
+                        <option value="master">Master</option>
+                        <option value="stack">Stack</option>
+                        <option value="grid">Grid</option>
+                    </select>
+                </label>
+                <label class="setting">
+                    <span>Gaps</span>
+                    <input id="gapsRange" type="range" min="0" max="24" value="10">
+                </label>
+                <label class="setting">
+                    <span>App bundle URL/path</span>
+                    <div class="setting-row">
+                        <input id="bundleInput" type="text" placeholder="../../../NeoM4trixApps/apps.json">
+                        <button class="btn" id="loadBundleBtn">Load</button>
+                    </div>
+                </label>
+            </div>
+            <div class="settings-actions">
+                <button class="btn ghost" id="resetLayoutBtn">Reset layout</button>
+                <button class="btn danger" id="shutdownBtn">Shutdown</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
