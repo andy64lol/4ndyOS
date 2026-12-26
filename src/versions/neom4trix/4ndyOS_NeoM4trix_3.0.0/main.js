@@ -20,7 +20,7 @@
                 currentTime: '',
                 location: 'San Francisco, CA',
                 cpuUsage: 0,
-                currentBundle: '../apps',
+                currentBundle: 'apps',
                 activeApps: 0,
 
                 init() {
@@ -537,7 +537,7 @@ status            - Show system status
 APP BUNDLES:
 apps              - List current bundle apps
 bundles           - Show available bundles
-switch <bundle>   - Switch app bundle (../apps.json/games.json/4ndyTools.json)
+switch <bundle>   - Switch app bundle (apps.json/games.json/4ndyTools.json)
 
 BUILT-IN APPS:
 calc              - Launch Calculator
@@ -783,8 +783,8 @@ Loaded Apps: ${apps.length}
 
 Use 'switch <bundle-name>' to change bundles`;
 
-                case '../apps':
-                    if (../apps.length === 0) {
+                case 'apps':
+                    if (apps.length === 0) {
                         return 'No apps loaded. Use default apps: calc, editor, browser, rain, monitor';
                     }
                     return `Current Bundle: ${availableBundles[currentBundle] || currentBundle}
@@ -811,10 +811,10 @@ Type 'help' for available commands.`;
         }
 
         // App Bundle System
-        let currentBundle = '../apps.json';
+        let currentBundle = 'apps.json';
         let availableBundles = {
-            '../apps.json': 'General Applications',
-            '../games.json': 'Games Bundle', 
+            'apps.json': 'General Applications',
+            'games.json': 'Games Bundle', 
             '4ndyTools.json': '4ndy Development Tools'
         };
 
@@ -823,31 +823,31 @@ Type 'help' for available commands.`;
                 { 
                     name: 'Calculator', 
                     command: 'calc', 
-                    path: '../NeoM4trixApps/calculator.html',
+                    path: '../../../NeoM4trixApps/calculator.html',
                     description: 'Scientific calculator application'
                 },
                 { 
                     name: 'Text Editor', 
                     command: 'editor', 
-                    path: '../NeoM4trixApps/editor.html',
+                    path: '../../../NeoM4trixApps/editor.html',
                     description: 'Text editor with syntax highlighting'
                 },
                 { 
                     name: 'Browser', 
                     command: 'browser', 
-                    path: '../NeoM4trixApps/browser.html',
+                    path: '../../../NeoM4trixApps/browser.html',
                     description: 'Matrix web browser'
                 },
                 { 
                     name: 'Matrix Rain', 
                     command: 'rain', 
-                    path: '../NeoM4trixApps/matrix-rain.html',
+                    path: '../../../NeoM4trixApps/matrix-rain.html',
                     description: 'Matrix rain visualizer'
                 },
                 { 
                     name: 'System Monitor', 
                     command: 'monitor', 
-                    path: '../NeoM4trixApps/monitor.html',
+                    path: '../../../NeoM4trixApps/monitor.html',
                     description: 'Real-time system monitoring'
                 }
             ];

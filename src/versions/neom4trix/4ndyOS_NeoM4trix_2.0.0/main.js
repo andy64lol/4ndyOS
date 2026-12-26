@@ -210,7 +210,7 @@ function executeCommand(c) {
             if (!args.length) return 'Specify bundle filename';
             const filename = args.join(' ');
             if (!filename.endsWith('.json')) return 'Bundle must be a JSON file';
-            loadApps(`./NeoM4trixApps/${filename}`);
+            loadApps(`../../../NeoM4trixApps/${filename}`);
             return `Switched to ${filename} bundle`;
         case 'clear':
             output.innerHTML = '';
@@ -228,7 +228,7 @@ function executeCommand(c) {
         case 'maximize':
             maximizeTerminal();
             return 'Terminal maximized.';
-        case '../apps':
+        case 'apps':
             return apps.map(a => `${a.command.padEnd(8)} - ${a.description}`).join('\n');
         default:
             return `Command not found: ${c}`;

@@ -353,7 +353,7 @@
   help                 Show this help
   apps                 List loaded apps
   open <app>           Open app by command/name
-  loadapps <url>       Load app bundle JSON
+  switch <url>         Switch/load app bundle JSON
   terminal / newterm   Open a new terminal tile
   clear                Clear terminal
   ls [workspace]       List windows
@@ -372,7 +372,7 @@
         break;
       case 'apps':
         if (!state.apps.length) {
-          termPrint(win, 'No apps loaded. Use: loadapps <url-or-path>', 'muted');
+          termPrint(win, 'No apps loaded. Use: switch <url-or-path>', 'muted');
         } else {
           termPrint(win, `Loaded apps (${state.apps.length}):`);
           state.apps.forEach(a => termPrint(win, `  ${(a.command || '').padEnd(12)} ${a.name || ''}  ${a.description ? '- ' + a.description : ''}`));
@@ -386,9 +386,10 @@
         else termPrint(win, `Opened ${opened.title}.`, 'success');
         break;
       }
+      case 'switch':
       case 'loadapps': {
         const url = args.join(' ');
-        if (!url) { termPrint(win, 'Usage: loadapps <url-or-path>', 'error'); break; }
+        if (!url) { termPrint(win, 'Usage: switch <url-or-path>', 'error'); break; }
         loadApps(url).then(() => termPrint(win, `Loaded bundle: ${url}`, 'success')).catch(err => termPrint(win, `Failed: ${err.message}`, 'error'));
         break;
       }
