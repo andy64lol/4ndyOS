@@ -68,7 +68,7 @@ const themes = {
         }
 
         function confirmPowerOff() {
-            window.location.href = 'menu/index.html';
+            window.location.href = '../menu/index.html';
         }
 
         function cancelPowerOff() {
