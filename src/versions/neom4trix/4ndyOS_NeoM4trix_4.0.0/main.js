@@ -1,6 +1,13 @@
 (() => {
-  const DEFAULT_BUNDLE = '../../../NeoM4trixApps/apps.json';
+  const BUNDLE_BASE = '../../../NeoM4trixApps/';
+  const DEFAULT_BUNDLE = 'apps.json';
   const STORAGE_KEY = 'neom4trix-4.0.0-state';
+
+  const availableBundles = {
+    'apps.json': 'General Applications',
+    'games.json': 'Games Bundle',
+    '4ndyTools.json': '4ndy Development Tools'
+  };
 
   const state = {
     apps: [],
@@ -52,7 +59,7 @@
       if (data.layout) state.layout = data.layout;
       if (typeof data.gaps === 'number') state.gaps = data.gaps;
       if (data.theme) state.theme = data.theme;
-      if (data.bundle) state.bundle = data.bundle;
+      if (data.bundle) state.bundle = String(data.bundle).split('/').pop();
       if (data.workspace) state.workspace = data.workspace;
     } catch {}
   }
@@ -353,7 +360,8 @@
   help                 Show this help
   apps                 List loaded apps
   open <app>           Open app by command/name
-  switch <url>         Switch/load app bundle JSON
+  switch <bundle>      Switch app bundle (apps/games/4ndyTools)
+  bundles              List available bundles
   terminal / newterm   Open a new terminal tile
   clear                Clear terminal
   ls [workspace]       List windows
@@ -372,11 +380,23 @@
         break;
       case 'apps':
         if (!state.apps.length) {
-          termPrint(win, 'No apps loaded. Use: switch <url-or-path>', 'muted');
+          termPrint(win, 'No apps loaded. Use: switch <bundle-name>', 'muted');
         } else {
+          termPrint(win, `Current bundle: ${availableBundles[state.bundle] || state.bundle}`);
           termPrint(win, `Loaded apps (${state.apps.length}):`);
           state.apps.forEach(a => termPrint(win, `  ${(a.command || '').padEnd(12)} ${a.name || ''}  ${a.description ? '- ' + a.description : ''}`));
         }
+        break;
+      case 'bundles':
+        termPrint(win, `Available App Bundles:
+═══════════════════════════════════════
+
+${Object.entries(availableBundles).map(([file, desc]) => `${file === state.bundle ? '→ ' : '  '}${file.padEnd(15)} - ${desc}`).join('\n')}
+
+Current: ${availableBundles[state.bundle] || state.bundle}
+Loaded Apps: ${state.apps.length}
+
+Use 'switch <bundle-name>' to change bundles`);
         break;
       case 'open': {
         const name = args.join(' ');
@@ -388,9 +408,29 @@
       }
       case 'switch':
       case 'loadapps': {
-        const url = args.join(' ');
-        if (!url) { termPrint(win, 'Usage: switch <url-or-path>', 'error'); break; }
-        loadApps(url).then(() => termPrint(win, `Loaded bundle: ${url}`, 'success')).catch(err => termPrint(win, `Failed: ${err.message}`, 'error'));
+        const name = args.join(' ').trim();
+        if (!name) {
+          termPrint(win, `Available app bundles:
+- apps.json      (General Applications)
+- games.json     (Games Bundle)
+- 4ndyTools.json (4ndy Development Tools)
+
+Current bundle: ${availableBundles[state.bundle] || state.bundle}
+
+Usage: switch <bundle-name>
+Example: switch games.json`);
+          break;
+        }
+        const filename = name.split('/').pop();
+        if (!filename.endsWith('.json')) { termPrint(win, 'Bundle must be a JSON file.', 'error'); break; }
+        if (!availableBundles[filename]) {
+          termPrint(win, `Unknown bundle: ${filename}
+Available bundles: ${Object.keys(availableBundles).join(', ')}`, 'error');
+          break;
+        }
+        loadApps(filename)
+          .then(() => termPrint(win, `Switched to ${availableBundles[filename] || filename}.`, 'success'))
+          .catch(err => termPrint(win, `Failed to load ${filename}: ${err.message}`, 'error'));
         break;
       }
       case 'terminal':
@@ -486,9 +526,25 @@
         termPrint(win, `Command not found: ${cmd}. Try "help".`, 'error');
     }
   }
-  async function loadApps(bundlePath = state.bundle) {
-    const source = (bundlePath || '').trim();
-    if (!source) throw new Error('No bundle path');
+  function resolveBundlePath(name) {
+    const n = (name || '').trim();
+    if (!n) return BUNDLE_BASE + DEFAULT_BUNDLE;
+    // If it's a known bundle filename, resolve from base
+    const filename = n.split('/').pop();
+    if (availableBundles[filename] && !n.includes('/') && !n.includes('..')) {
+      return BUNDLE_BASE + filename;
+    }
+    // Allow direct filename like games.json
+    if (filename.endsWith('.json') && !n.includes('/') && !n.includes('..')) {
+      return BUNDLE_BASE + filename;
+    }
+    // For existing saved paths (compat), keep as-is
+    return n;
+  }
+
+  async function loadApps(bundleName = state.bundle) {
+    const requested = (bundleName || '').trim() || DEFAULT_BUNDLE;
+    const source = resolveBundlePath(requested);
     const res = await fetch(source);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -504,7 +560,7 @@
       }
       return resolved;
     });
-    state.bundle = source;
+    state.bundle = requested.split('/').pop();
     save();
     renderLauncherResults();
     toast(`Loaded ${state.apps.length} apps`);

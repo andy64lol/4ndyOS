@@ -17,7 +17,7 @@
     <div class="desktop" id="desktop">
         <header class="bar">
             <div class="bar-left">
-                <button class="brand" id="launcherBtn" title="Open launcher (Super)">󰣇 NeoM4trix</button>
+                <button class="brand" id="launcherBtn" title="Open launcher (Super)">◈ NeoM4trix</button>
                 <div class="workspaces" id="workspaces"></div>
                 <div class="active-window" id="activeWindowLabel">Desktop</div>
             </div>
@@ -111,9 +111,13 @@
                     <input id="gapsRange" type="range" min="0" max="24" value="10">
                 </label>
                 <label class="setting">
-                    <span>App bundle URL/path</span>
+                    <span>App bundle</span>
                     <div class="setting-row">
-                        <input id="bundleInput" type="text" placeholder="../../../NeoM4trixApps/apps.json">
+                        <select id="bundleInput">
+                            <option value="apps.json">apps.json (General Applications)</option>
+                            <option value="games.json">games.json (Games Bundle)</option>
+                            <option value="4ndyTools.json">4ndyTools.json (4ndy Development Tools)</option>
+                        </select>
                         <button class="btn" id="loadBundleBtn">Load</button>
                     </div>
                 </label>
